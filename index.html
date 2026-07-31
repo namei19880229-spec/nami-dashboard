@@ -1,0 +1,1208 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10b981">
+  <title>娜美工作台 · 甲木双鱼座</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #d1fae5;
+      --primary-soft: #ecfdf5;
+      --accent: #34d399;
+      --wood: #84cc16;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #064e3b;
+      --text-sec: #065f46;
+      --border: #a7f3d0;
+      --shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+      --radius: 18px;
+      --sidebar-w: 92px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body { font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+
+    #app { display: flex; height: 100vh; width: 100vw; }
+
+    /* 左侧边栏 */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #065f46 0%, #047857 100%);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 14px 0 12px; overflow-y: auto; flex-shrink: 0;
+      box-shadow: 4px 0 20px rgba(5, 150, 105, 0.25); z-index: 10;
+    }
+    .avatar-wrap { text-align: center; margin-bottom: 10px; }
+    .avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--wood));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700; color: #fff;
+      border: 3px solid rgba(255,255,255,0.35); box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .avatar-name { font-size: 10px; color: #a7f3d0; margin-top: 5px; font-weight: 500; }
+    .nav-group { width: 100%; }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 10px 0; margin: 2px 8px; border-radius: 14px;
+      color: #a7f3d0; cursor: pointer; transition: .2s; position: relative;
+    }
+    .nav-item .icon { font-size: 21px; margin-bottom: 3px; }
+    .nav-item .label { font-size: 10px; font-weight: 500; text-align: center; line-height: 1.2; }
+    .nav-item:hover { background: rgba(255,255,255,0.08); }
+    .nav-item.active { background: rgba(255,255,255,0.18); color: #fff; box-shadow: inset 0 0 12px rgba(255,255,255,0.1); }
+    .nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background: #34d399; border-radius: 0 4px 4px 0; }
+    .nav-dot { position: absolute; top: 6px; right: 14px; width: 7px; height: 7px; background: #fbbf24; border-radius: 50%; box-shadow: 0 0 6px #fbbf24; }
+
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .header { background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 14px 16px 16px; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); position: relative; z-index: 5; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .header-title { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .header-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+    .header-date { background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; backdrop-filter: blur(6px); }
+    .tabs { display: flex; gap: 10px; margin-top: 12px; }
+    .tab { flex: 1; text-align: center; padding: 9px 0; border-radius: 24px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500; cursor: pointer; transition: .2s; }
+    .tab.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+    .content { flex: 1; overflow-y: auto; padding: 14px 14px 80px; -webkit-overflow-scrolling: touch; }
+
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .card-title .emoji { font-size: 18px; }
+    .section-intro { background: linear-gradient(135deg, var(--primary-soft), #dcfce7); border-left: 4px solid var(--primary); }
+    .section-intro p { margin: 0; font-size: 13px; color: var(--text-sec); line-height: 1.7; }
+
+    .list-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px dashed #d1fae5; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .bullet { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .list-content { flex: 1; }
+    .list-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .list-desc { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; margin-top: 6px; }
+    .tag-green { background: var(--primary-light); color: var(--primary-dark); }
+    .tag-wood { background: #ecfccb; color: #3f6212; }
+
+    .form-row { margin-bottom: 12px; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--text-sec); margin-bottom: 5px; display: block; }
+    input, textarea, select { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--text); background: #fafffd; outline: none; font-family: inherit; }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    textarea { min-height: 80px; resize: vertical; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 24px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; font-family: inherit; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1px solid var(--border); }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: linear-gradient(135deg, var(--primary-soft), #fff); border-radius: 14px; padding: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat-num { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+    .stat-label { font-size: 11px; color: var(--text-sec); margin-top: 3px; }
+
+    .empty-tip { text-align: center; padding: 30px 10px; color: #6ee7b7; font-size: 13px; }
+    .record-list { max-height: 260px; overflow-y: auto; }
+    .record-item { background: #fafffd; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #d1fae5; display: flex; justify-content: space-between; align-items: center; }
+    .record-info { flex: 1; }
+    .record-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .record-meta { font-size: 11px; color: #059669; margin-top: 2px; }
+    .record-del { color: #ef4444; font-size: 12px; cursor: pointer; padding: 4px 8px; }
+
+    .module { display: none; animation: fadeIn .25s ease; }
+    .module.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: rgba(6, 78, 59, 0.92); color: #fff; padding: 10px 18px; border-radius: 24px; font-size: 13px; opacity: 0; pointer-events: none; transition: .3s; z-index: 100; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .fab { position: fixed; right: 16px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--wood)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 6px 18px rgba(16,185,129,0.35); cursor: pointer; z-index: 50; }
+
+    ::-webkit-scrollbar { width: 0; height: 0; }
+
+    @media (max-width: 360px) {
+      :root { --sidebar-w: 78px; }
+      .nav-item .label { font-size: 9px; }
+      .avatar { width: 42px; height: 42px; font-size: 18px; }
+    }
+
+    /* ===== 概览专属样式 ===== */
+    .welcome { background: linear-gradient(135deg, #065f46, #10b981); border-radius: var(--radius); padding: 18px 16px; color: #fff; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .welcome .hi { font-size: 17px; font-weight: 700; }
+    .welcome .fish { font-size: 12px; opacity: 0.92; margin-top: 8px; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px; }
+    .welcome .fish .spi { font-size: 14px; }
+
+    .rings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .ring-card { background: var(--card); border-radius: var(--radius); padding: 14px 8px; text-align: center; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .ring { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px; position: relative; background: conic-gradient(var(--primary) 0deg, #e6f7ef 0deg); display: flex; align-items: center; justify-content: center; }
+    .ring::before { content: ''; position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+    .ring .ring-txt { position: relative; z-index: 1; font-size: 15px; font-weight: 700; color: var(--primary-dark); }
+    .ring-label { font-size: 12px; color: var(--text-sec); font-weight: 600; }
+
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .check-btn { background: var(--card); border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: var(--shadow); border: 1.5px solid var(--border); cursor: pointer; transition: .2s; position: relative; }
+    .check-btn:active { transform: scale(0.97); }
+    .check-btn.done { background: linear-gradient(135deg, var(--primary-soft), #fff); border-color: var(--primary); }
+    .check-btn .c-emoji { font-size: 26px; }
+    .check-btn .c-name { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 4px; }
+    .check-btn .c-streak { font-size: 11px; color: #059669; margin-top: 2px; }
+    .check-btn .c-mark { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; display: none; align-items: center; justify-content: center; }
+    .check-btn.done .c-mark { display: flex; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .quick-card { background: linear-gradient(135deg, var(--primary-soft), #fff); border-radius: 14px; padding: 12px 6px; text-align: center; border: 1px solid var(--border); cursor: pointer; transition: .2s; }
+    .quick-card:active { transform: scale(0.97); }
+    .quick-card .q-emoji { font-size: 22px; }
+    .quick-card .q-name { font-size: 11px; color: var(--text-sec); font-weight: 600; margin-top: 4px; }
+
+    .todo-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px dashed #d1fae5; }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-check { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--primary); flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+    .todo-check.on { background: var(--primary); }
+    .todo-text { font-size: 13px; color: var(--text); flex: 1; }
+    .todo-text.done { text-decoration: line-through; color: #9ca3af; }
+    .todo-jump { font-size: 11px; color: var(--primary-dark); cursor: pointer; background: var(--primary-light); padding: 3px 8px; border-radius: 10px; }
+
+    /* 每日名言卡片样式 */
+    .quote-card { padding: 18px 16px; }
+    .quote-text { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.7; margin-bottom: 10px; font-style: italic; }
+    .quote-source { font-size: 12px; color: #059669; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .quote-insight { background: linear-gradient(135deg, var(--primary-soft), #fff); padding: 12px; border-radius: 12px; font-size: 13px; line-height: 1.7; color: var(--text-sec); }
+    .quote-insight strong { color: var(--primary-dark); }
+
+    /* 脚本生成区域样式 */
+    .script-output { background: linear-gradient(135deg, #fefce8, #fff); border: 2px solid #eab308; border-radius: 14px; padding: 16px; margin-top: 14px; animation: fadeIn .3s ease; }
+    .script-section { margin-bottom: 14px; }
+    .script-section:last-child { margin-bottom: 0; }
+    .script-label { display: inline-block; background: #eab308; color: #422006; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .script-content { font-size: 14px; line-height: 1.8; color: var(--text); white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar">娜</div>
+        <div class="avatar-name">娜美</div>
+      </div>
+      <nav class="nav-group">
+        <div class="nav-item active" data-module="overview" onclick="switchModule('overview')">
+          <span class="icon">🏠</span><span class="label">今日概览</span>
+        </div>
+        <div class="nav-item" data-module="work" onclick="switchModule('work')">
+          <span class="icon">💼</span><span class="label">工作管理</span>
+        </div>
+        <div class="nav-item" data-module="inspiration" onclick="switchModule('inspiration')">
+          <span class="icon">💡</span><span class="label">灵感学习</span>
+        </div>
+        <div class="nav-item" data-module="body" onclick="switchModule('body')">
+          <span class="icon">🌿</span><span class="label">身材管理</span>
+          <span class="nav-dot"></span>
+        </div>
+        <div class="nav-item" data-module="study" onclick="switchModule('study')">
+          <span class="icon">🤖</span><span class="label">学习管理</span>
+        </div>
+        <div class="nav-item" data-module="finance" onclick="switchModule('finance')">
+          <span class="icon">💰</span><span class="label">财务管理</span>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <div class="header-title" id="pageTitle">今日概览</div>
+            <div class="header-sub" id="pageSub">甲木双鱼座 · 娜美的一天驾驶舱</div>
+          </div>
+          <div class="header-date" id="headerDate">7/30 周四</div>
+        </div>
+        <div class="tabs" id="topTabs"></div>
+      </header>
+      <div class="content" id="contentArea">
+        <div class="welcome">
+          <div class="hi">晚上好，娜美 ☀️</div>
+          <div class="fish"><span class="spi">♓️</span><span>直觉今天很准，相信你选的选题方向。</span></div>
+        </div>
+
+        <div class="rings">
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--primary) 0deg, #e6f7ef 0deg)"><span class="ring-txt">0%</span></div>
+            <div class="ring-label">体脂进度</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--wood) 0deg, #ecfccb 0deg)"><span class="ring-txt">0</span></div>
+            <div class="ring-label">连续打卡(天)</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--accent) 0deg, #d1fae5 0deg)"><span class="ring-txt">0/4</span></div>
+            <div class="ring-label">今日打卡</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(#059669 360deg, #e6f7ef 0deg)"><span class="ring-txt">28%</span></div>
+            <div class="ring-label">当前体脂</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">✅</span>今日打卡</div>
+          <div class="check-grid">
+            
+              <div class="check-btn " onclick="toggleCheck('fit')">
+                <span class="c-mark">✓</span>
+                <div class="c-emoji">🌿</div>
+                <div class="c-name">健身打卡</div>
+                <div class="c-streak">6:30 后训练</div>
+              </div>
+              <div class="check-btn " onclick="toggleCheck('study')">
+                <span class="c-mark">✓</span>
+                <div class="c-emoji">🤖</div>
+                <div class="c-name">学习打卡</div>
+                <div class="c-streak">点一下打卡</div>
+              </div>
+              <div class="check-btn " onclick="toggleCheck('bill')">
+                <span class="c-mark">✓</span>
+                <div class="c-emoji">💰</div>
+                <div class="c-name">记账打卡</div>
+                <div class="c-streak">点一下打卡</div>
+              </div>
+              <div class="check-btn " onclick="toggleCheck('insp')">
+                <span class="c-mark">✓</span>
+                <div class="c-emoji">💡</div>
+                <div class="c-name">灵感打卡</div>
+                <div class="c-streak">点一下打卡</div>
+              </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">🚀</span>快捷入口</div>
+          <div class="quick-grid">
+            <div class="quick-card" onclick="switchModule('work');switchTab('work','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
+            <div class="quick-card" onclick="switchModule('inspiration');switchTab('inspiration','script')"><div class="q-emoji">🎤</div><div class="q-name">口播脚本</div></div>
+            <div class="quick-card" onclick="switchModule('body');switchTab('body','meal')"><div class="q-emoji">🥗</div><div class="q-name">今日餐食</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','ai')"><div class="q-emoji">🤖</div><div class="q-name">AI技能</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语10句</div></div>
+            <div class="quick-card" onclick="switchModule('finance');switchTab('finance','today')"><div class="q-emoji">💰</div><div class="q-name">记一笔</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">📋</span>今日待办</div>
+          <div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_review')"></div>
+          <div class="todo-text ">完成今日数据复盘</div>
+          <div class="todo-jump" onclick="switchModule('work');switchTab('work','review')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_topic')"></div>
+          <div class="todo-text ">确认今日选题并拍摄</div>
+          <div class="todo-jump" onclick="switchModule('work');switchTab('work','topics')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_insp')"></div>
+          <div class="todo-text ">写一条今日思考</div>
+          <div class="todo-jump" onclick="switchModule('inspiration');switchTab('inspiration','summary')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_script')"></div>
+          <div class="todo-text ">生成今日口播脚本</div>
+          <div class="todo-jump" onclick="switchModule('inspiration');switchTab('inspiration','script')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_fit')"></div>
+          <div class="todo-text ">6:30 后健身+水煮餐</div>
+          <div class="todo-jump" onclick="switchModule('body');switchTab('body','plan')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_study')"></div>
+          <div class="todo-text ">AI技能+英语10句</div>
+          <div class="todo-jump" onclick="switchModule('study');switchTab('study','ai')">去→</div>
+        </div><div class="todo-item">
+          <div class="todo-check " onclick="toggleTodo('t_bill')"></div>
+          <div class="todo-text ">记录今日收支</div>
+          <div class="todo-jump" onclick="switchModule('finance');switchTab('finance','today')">去→</div>
+        </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">📊</span>今日数据速览</div>
+          <div class="empty-tip">今天还没记录数据，去工作管理记一笔吧</div>
+        </div></div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <div class="fab" onclick="refreshToday()" title="刷新今日内容">⟳</div>
+  </div>
+
+  <script>
+    /* ============ 状态与配置 ============ */
+    const state = {
+      module: 'work',
+      workTab: 'review', inspirationTab: 'sources', bodyTab: 'plan', studyTab: 'ai', financeTab: 'today'
+    };
+
+    const moduleMeta = {
+      overview: { title: '今日概览', sub: '甲木双鱼座 · 娜美的一天驾驶舱', tabs: [] },
+      work: { title: '工作管理', sub: '中食农业网络推广部日常运营', tabs: [
+        { key: 'review', label: '数据复盘' }, { key: 'topics', label: '今日选题' },
+        { key: 'hot', label: '行业热点' }, { key: 'weekly', label: '周报内容' } ]},
+      inspiration: { title: '灵感学习记录', sub: '沉淀想法 · 构建个人 IP', tabs: [
+        { key: 'sources', label: '灵感来源' }, { key: 'summary', label: '思考总结' },
+        { key: 'script', label: '口播脚本' }, { key: 'reading', label: '读书思考' } ]},
+      body: { title: '身材管理', sub: '体态矫正 · 28%→15% 体脂', tabs: [
+        { key: 'plan', label: '训练计划' }, { key: 'meal', label: '每日餐食' } ]},
+      study: { title: '学习管理', sub: 'AI 技能 + 英文每日精进', tabs: [
+        { key: 'ai', label: 'AI 技能点' }, { key: 'english', label: '英语推送' } ]},
+      finance: { title: '财务管理', sub: '每日收支 · 负债还款分配', tabs: [
+        { key: 'today', label: '今日账单' }, { key: 'debt', label: '还款分配' } ]}
+    };
+
+    const store = {
+      get(k, def = null) { try { const v = localStorage.getItem('nami_'+k); return v ? JSON.parse(v) : def; } catch { return def; } },
+      set(k, v) { localStorage.setItem('nami_'+k, JSON.stringify(v)); }
+    };
+    const todayKey = () => new Date().toISOString().slice(0,10);
+    const fmtDate = (d) => `${d.getMonth()+1}/${d.getDate()}`;
+
+    /* 内容池 */
+    const topicPool = [
+      { title: '「工资到账后的第一件事」', desc: '反差型开头，配转账音效，适合财经/生活向。', tag: '抖音' },
+      { title: '「30岁后才明白的3个道理」', desc: '口播+字幕卡点，容错率高，共鸣感强。', tag: '视频号' },
+      { title: '「沉浸式下班做晚饭」', desc: '治愈系 vlog，厨房实拍即可，适合三农/生活方式。', tag: '小红书' },
+      { title: '「把爱好做成小生意的第100天」', desc: '记录型连载，涨粉稳，可结合农产品溯源。', tag: '小红书' },
+      { title: '「第一次去产地该怎么挑怎么买」', desc: '探店/探厂科普向，建立专业信任感。', tag: '抖音' },
+      { title: '「猜猜这个农产品多少钱」', desc: '评论区互动神器，完播率高，引导私信。', tag: '抖音' },
+      { title: '「独居女生的10分钟快手减脂餐」', desc: '结合身材管理，展示水煮蔬菜+蛋白质。', tag: '小红书' },
+      { title: '「AI 帮我写脚本的一天」', desc: '工作流小白成长记录，真实有代入感。', tag: '视频号' }
+    ];
+    const hotPool = [
+      { title: '夏季生鲜冷链损耗热点', desc: '可切入产地直发、冷链时效、品质保障角度。', tag: '行业' },
+      { title: '「吃得干净真的会瘦」民生话题', desc: '结合每日水煮餐与蛋白质计划输出内容。', tag: '民生' },
+      { title: 'AI 写文案/做图普及潮', desc: '中食农业团队用 AI 提效的日常记录。', tag: '趋势' },
+      { title: '县域农产品上行政策', desc: '解读+案例，适合品牌号权威内容。', tag: '行业' },
+      { title: '年轻人「反向消费」回归本质', desc: '性价比、源头、健康主题，契合农产品。', tag: '民生' }
+    ];
+    const aiSkillPool = [
+      { title: '提示词分层法', desc: '角色 + 背景 + 任务 + 约束 + 输出格式，让 AI 一次答准。' },
+      { title: '用 AI 做选题脑暴', desc: '输入「目标人群+痛点+平台」，让 AI 输出 20 个选题并打标签。' },
+      { title: 'AI 口播脚本公式', desc: '黄金 3 秒钩子 + 痛点共鸣 + 解决方案 + 行动号召。' },
+      { title: 'ChatGPT/Claude 做周报', desc: '把每日数据丢给 AI，让它生成带环比的周报结构。' },
+      { title: 'AI 生成封面标题', desc: '准备 3 个关键词，让 AI 写 10 个小红书标题并投票。' },
+      { title: 'AI 辅助数据分析', desc: '用 AI 把 Excel 数据转成洞察：异常值、趋势、下一步动作。' }
+    ];
+    const englishPool = [
+      { word: 'optimize', meaning: '优化', sentence: 'We need to optimize our content workflow.', cn: '我们需要优化内容工作流。' },
+      { word: 'insight', meaning: '洞察', sentence: 'Data gives us real audience insights.', cn: '数据带给我们真实的用户洞察。' },
+      { word: 'engagement', meaning: '互动率', sentence: 'Engagement matters more than views.', cn: '互动率比播放量更重要。' },
+      { word: 'authenticity', meaning: '真实性', sentence: 'Authenticity builds trust for personal IP.', cn: '真实性为个人 IP 建立信任。' },
+      { word: 'consistency', meaning: '坚持', sentence: 'Consistency is the key to growth.', cn: '坚持是增长的关键。' },
+      { word: 'conversion', meaning: '转化', sentence: 'Good content drives conversion.', cn: '好内容带来转化。' },
+      { word: 'hook', meaning: '钩子/开头', sentence: 'The first 3 seconds need a strong hook.', cn: '前 3 秒需要一个强钩子。' },
+      { word: 'retention', meaning: '留存', sentence: 'Retention rate shows content quality.', cn: '留存率体现内容质量。' },
+      { word: 'monetize', meaning: '变现', sentence: 'We plan to monetize the account next quarter.', cn: '我们计划下季度开始变现。' },
+      { word: 'leverage', meaning: '利用/借力', sentence: 'Leverage AI to scale your output.', cn: '利用 AI 来放大产出。' }
+    ];
+    /* 每日名言推送 - 三大来源轮换 */
+    const maoQuotes = [
+      { quote: '没有调查，就没有发言权。', source: '《反对本本主义》', insight: '做内容前先调研用户真实需求，数据比直觉更可靠。' },
+      { quote: '星星之火，可以燎原。', source: '《星星之火，可以燎原》', insight: '个人 IP 从零开始，每天一条今日思考就是那颗火种。' },
+      { quote: '实践是检验真理的唯一标准。', source: '《实践论》', insight: '选题好不好，发了才知道。小步快跑，用数据验证。' },
+      { quote: '战略上藐视敌人，战术上重视敌人。', source: '《关于目前形势和任务》', insight: '目标可以远大（体脂15%、10万粉），但每天的计划要具体可执行。' },
+      { quote: '自己动手，丰衣足食。', source: '《开展根据地的减租、生产和拥政爱民运动》', insight: '不依赖灵感，建立系统化的内容生产流程，AI 就是你的生产力工具。' },
+      { quote: '世界上怕就怕"认真"二字，共产党就最讲认真。', source: '在莫斯科会议上的讲话', insight: '坚持每日打卡、复盘、思考，认真是普通人最大的杠杆。' },
+      { quote: '虚心使人进步，骄傲使人落后。', source: '《中国共产党第八次全国代表大会开幕词》', insight: '数据好的时候找原因，数据差的时候找方法，保持空杯心态。' },
+      { quote: '古为今用，洋为中用。', source: '在政治局扩大会议上的讲话', insight: '借鉴爆款逻辑但结合农业推广特色，形成自己的内容风格。' },
+      { quote: '下定决心，不怕牺牲，排除万难，去争取胜利。', source: '《愚公移山》', insight: '28%到15%体脂很难，但每天水煮餐+训练，困难会被一点点啃掉。' },
+      { quote: '一切反动派都是纸老虎。', source: '和美国记者安娜·路易斯·斯特朗的谈话', insight: '看起来不可能的目标（三平台运营+健身+学习），拆解后每一步都不难。' }
+    ];
+    const wangYangmingQuotes = [
+      { quote: '知是行之始，行是知之成。', source: '《传习录》', insight: '知道选题方法论只是开始，真正拍出来、发出去才是完成。' },
+      { quote: '此心光明，亦复何言。', source: '临终遗言', insight: '内心笃定方向时，外界的播放量起伏不足以动摇你。' },
+      { quote: '破山中贼易，破心中贼难。', source: '《与杨仕德薛尚谦书》', insight: '最大的敌人不是算法变化，而是自己的拖延和自我怀疑。' },
+      { quote: '人须在事上磨，方立得住。', source: '《传习录》', insight: '真正的成长在日复一日的数据复盘、内容迭代中发生。' },
+      { quote: '志不立，天下无可成之事。', source: '《教条示龙场诸生》', insight: '设定清晰目标：体脂15%、个人IP体系化，然后倒推每天的执行。' },
+      { quote: '我等在此用功，只求日减，不求日增。', source: '《传习录》', insight: '减少无效刷屏、减少情绪内耗，把精力集中在关键动作上。' },
+      { quote: '心即理也。天下又有心外之事，心外之理乎？', source: '《传习录》', insight: '你的价值观和判断力就是最好的内容过滤器，相信自己的直觉。' },
+      { quote: '知行合一，止于至善。', source: '《传习录》', insight: '学了 AI 技能就要用在工作流里，用了就要复盘效果，循环往复。' },
+      { quote: '千圣皆过影，良知乃吾师。', source: '《咏良知》', insight: '外界的热点、爆款都是过眼云烟，你的真诚和专业才是长久之道。' },
+      { quote: '你未看此花时，此花与汝心同归于寂；你来看此花时，则此花颜色一时明白起来。', source: '《传习录》', insight: '内容的价值在被用户看到的那一刻才真正显现，所以分发和触达同样重要。' }
+    ];
+    const celebrityQuotes = [
+      { quote: '种一棵树最好的时间是十年前，其次是现在。', source: '—— 丹比·摩根', insight: '个人 IP 建设不要纠结起步晚，从今天的今日思考开始。' },
+      { quote: '成功不是终点，失败也不是终结，唯有继续前行的勇气才最重要。', source: '—— 丘吉尔', insight: '某条视频数据差不代表什么，关键是第二天继续产出。' },
+      { quote: '你不必很厉害才能开始，但你必须开始才能变得很厉害。', source: '—— 齐格·金克拉', insight: 'AI 工作流小白没关系，今天就开始用 AI 写第一条脚本。' },
+      { quote: '自律给我自由。', source: '—— 康德', insight: '6:30 起床训练不是束缚，而是让你拥有掌控一天的自由。' },
+      { quote: '复利是世界第八大奇迹。', source: '—— 爱因斯坦', insight: '每天一条思考 + 一条内容，365天后就是巨大的内容资产。' },
+      { quote: '要么出众，要么出局。', source: '—— 张泉灵', insight: '三农赛道竞争激烈，找到差异化定位才能突围。' },
+      { quote: '短期看机遇，长期看实力。', source: '—— 王兴', insight: '热点可以追，但核心还是持续输出有价值的内容能力。' },
+      { quote: '不要用战术上的勤奋掩盖战略上的懒惰。', source: '—— 雷军', insight: '每天拍3条不如先想清楚：我的受众是谁？我要解决他们什么问题？' },
+      { quote: '慢慢来，比较快。', source: '—— 朱德庸', insight: '体脂从28%降到15%不能急，IP建设也不能急，稳扎稳打最快。' },
+      { quote: '所谓光芒，不过是坚持到底后的回响。', source: '—— 佚名', insight: '你现在做的每一件小事——打卡、复盘、思考——都在积累未来的爆发力。' },
+      { quote: '唯一需要恐惧的是恐惧本身。', source: '—— 罗斯福', insight: '害怕镜头、害怕数据差、害怕被评价——这些恐惧本身才是最大障碍。' },
+      { quote: '你的时间有限，不要浪费在重复别人的生活上。', source: '—— 乔布斯', insight: '模仿爆款可以学方法，但最终要找到属于自己的声音和风格。' }
+    ];
+
+    /* 根据日期决定今日推送类型和内容 */
+    function getDailyQuotes() {
+      const today = new Date();
+      const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+      // 三天一轮换：第1天毛选，第2天王阳明，第3天名人名言
+      const typeIndex = dayOfYear % 3;
+      const types = ['mao', 'wangyangming', 'celebrity'];
+      const typeNames = { mao: '🇨🇳 毛选智慧', wangyangming: '☯️ 王阳明心学', celebrity: '⭐ 名人名言' };
+      const todayType = types[typeIndex];
+
+      let pool;
+      if (todayType === 'mao') pool = maoQuotes;
+      else if (todayType === 'wangyangming') pool = wangYangmingQuotes;
+      else pool = celebrityQuotes;
+
+      // 用日期作为种子，每天固定选3条
+      const quotes = seededPick(pool, 3, 'dailyQuote');
+      return { type: todayType, typeName: typeNames[todayType], quotes };
+    }
+
+    const inspirationSources = ['抖音热点宝 / 巨量算数 实时热榜','小红书发现页与搜索联想','视频号推荐流高赞内容','即刻/知乎/公众号行业讨论','健身博主体态训练视频','财经播客关于消费趋势的分析'];
+    const readingThoughts = [
+      { book: '《掌控习惯》', thought: '个人 IP 不是一天建成，而是每天「今日思考」的复利。把输出变成一种系统，而不是靠意志力。' },
+      { book: '《纳瓦尔宝典》', thought: '把自己产品化。娜美的产品化路径：农业推广能力 + AI 工作流 + 身材管理经验。' },
+      { book: '《穷查理宝典》', thought: '多元思维模型。做内容也要跨学科：传播学+心理学+营养学+财务规划。' }
+    ];
+    const scriptTemplates = [
+      { hook: '「我每天早上 6:30 起床，先做这件事。」', body: '作为中食农业的推广负责人，我每天要处理抖音、小红书、视频号三个平台。以前选题全靠灵感，现在我学会了用 AI 工作流批量产出。', cta: '如果你也是 AI 小白，关注我，一起把 AI 变成生产力。' },
+      { hook: '「从 28% 体脂到 15%，我没靠节食，而是靠这套组合。」', body: '圆肩、驼背、骨盆前倾，这些体态问题我曾经全中。我的方法是：先调整体态，再提升代谢，饮食以水煮蔬菜和蛋白质为主。', cta: '想知道我今天的训练计划？评论区告诉我。' },
+      { hook: '「普通人做个人 IP，最重要的不是才华，而是这个。」', body: '我坚持每天写「今日思考」，把工作中的选题、数据复盘、灵感都沉淀下来。三个月后，这就是我的内容资产。', cta: '从今天开始，和我一起记录吧。' }
+    ];
+    const fishQuotes = [
+      '今天适合把混乱的想法整理成清单，双鱼座的灵感最怕散落。',
+      '温柔而坚定地推进一件小事，比焦虑十件大事更靠近目标。',
+      '身体是 IP 的容器，今天记得给水煮餐和训练留出时间。',
+      '直觉今天很准，相信你选的选题方向。',
+      '把今天的一点点成果存进工作台，时间会替你复利。',
+      '允许自己慢一点，但别停。甲木的向上生长是本能。'
+    ];
+
+    /* ============ 初始化 ============ */
+    function init() {
+      document.getElementById('headerDate').textContent = formatHeaderDate(new Date());
+      switchModule('overview');
+    }
+    function formatHeaderDate(d) {
+      const week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+      return `${d.getMonth()+1}/${d.getDate()} ${week}`;
+    }
+
+    /* ============ 模块切换 ============ */
+    function switchModule(name) {
+      state.module = name;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.module === name));
+      const meta = moduleMeta[name];
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('pageSub').textContent = meta.sub;
+      const tabsEl = document.getElementById('topTabs');
+      if (!meta.tabs || meta.tabs.length === 0) { tabsEl.innerHTML = ''; }
+      else { renderTabs(meta.tabs, name); }
+      renderContent();
+    }
+    function renderTabs(tabs, moduleName) {
+      const keyMap = { work:'workTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab' };
+      const activeKey = state[keyMap[moduleName]];
+      document.getElementById('topTabs').innerHTML = tabs.map(t =>
+        `<div class="tab ${t.key === activeKey ? 'active' : ''}" onclick="switchTab('${moduleName}','${t.key}')">${t.label}</div>`
+      ).join('');
+    }
+    function switchTab(moduleName, key) {
+      const keyMap = { work:'workTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab' };
+      state[keyMap[moduleName]] = key; renderTabs(moduleMeta[moduleName].tabs, moduleName); renderContent();
+    }
+
+    /* ============ 渲染主内容 ============ */
+    function renderContent() {
+      const el = document.getElementById('contentArea');
+      const m = state.module;
+      if (m === 'overview') renderOverview(el);
+      else if (m === 'work') renderWork(el);
+      else if (m === 'inspiration') renderInspiration(el);
+      else if (m === 'body') renderBody(el);
+      else if (m === 'study') renderStudy(el);
+      else if (m === 'finance') renderFinance(el);
+    }
+
+    /* ============ 今日概览 / 驾驶舱 ============ */
+    function renderOverview(el) {
+      const hour = new Date().getHours();
+      const greet = hour < 6 ? '夜深了' : hour < 11 ? '早安' : hour < 14 ? '午安' : hour < 18 ? '下午好' : '晚上好';
+      const fish = seededPick(fishQuotes, 1, 'fish')[0];
+      const bf = store.get('bodyFat', { current: 28, target: 15, date: '' });
+      const fatProg = Math.max(0, Math.min(100, Math.round((28 - bf.current) / (28 - bf.target) * 100)));
+
+      const ck = store.get('checkins', {});
+      const todayCk = ck[todayKey()] || [];
+      const streak = calcStreak(ck);
+      const todayReviews = (store.get('reviews', [])).filter(r => r.date === todayKey());
+
+      const checkDefs = [
+        { id: 'fit', emoji: '🌿', name: '健身打卡' },
+        { id: 'study', emoji: '🤖', name: '学习打卡' },
+        { id: 'bill', emoji: '💰', name: '记账打卡' },
+        { id: 'insp', emoji: '💡', name: '灵感打卡' }
+      ];
+
+      el.innerHTML = `
+        <div class="welcome">
+          <div class="hi">${greet}，娜美 ☀️</div>
+          <div class="fish"><span class="spi">♓️</span><span>${fish}</span></div>
+        </div>
+
+        <div class="rings">
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--primary) ${fatProg*3.6}deg, #e6f7ef 0deg)"><span class="ring-txt">${fatProg}%</span></div>
+            <div class="ring-label">体脂进度</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--wood) ${Math.min(100,streak*10)*3.6}deg, #ecfccb 0deg)"><span class="ring-txt">${streak}</span></div>
+            <div class="ring-label">连续打卡(天)</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(var(--accent) ${Math.min(100,(todayCk.length/4)*100)*3.6}deg, #d1fae5 0deg)"><span class="ring-txt">${todayCk.length}/4</span></div>
+            <div class="ring-label">今日打卡</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="background:conic-gradient(#059669 ${(bf.current>0?1:0)*100*3.6}deg, #e6f7ef 0deg)"><span class="ring-txt">${bf.current}%</span></div>
+            <div class="ring-label">当前体脂</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">✅</span>今日打卡</div>
+          <div class="check-grid">
+            ${checkDefs.map(c => `
+              <div class="check-btn ${todayCk.includes(c.id)?'done':''}" onclick="toggleCheck('${c.id}')">
+                <span class="c-mark">✓</span>
+                <div class="c-emoji">${c.emoji}</div>
+                <div class="c-name">${c.name}</div>
+                <div class="c-streak">${c.id==='fit'?'6:30 后训练':'点一下打卡'}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">🚀</span>快捷入口</div>
+          <div class="quick-grid">
+            <div class="quick-card" onclick="switchModule('work');switchTab('work','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
+            <div class="quick-card" onclick="switchModule('inspiration');switchTab('inspiration','script')"><div class="q-emoji">🎤</div><div class="q-name">口播脚本</div></div>
+            <div class="quick-card" onclick="switchModule('body');switchTab('body','meal')"><div class="q-emoji">🥗</div><div class="q-name">今日餐食</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','ai')"><div class="q-emoji">🤖</div><div class="q-name">AI技能</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语10句</div></div>
+            <div class="quick-card" onclick="switchModule('finance');switchTab('finance','today')"><div class="q-emoji">💰</div><div class="q-name">记一笔</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">📋</span>今日待办</div>
+          ${renderTodos()}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">📊</span>今日数据速览</div>
+          ${todayReviews.length ? todayReviews.map(r => `
+            <div class="list-item"><div class="bullet">${r.platform[0]}</div>
+              <div class="list-content"><div class="list-title">${r.platform} · 播放 ${r.view} · 赞 ${r.like}</div>
+              <div class="list-desc">涨粉 ${r.fan}${r.note?' · '+r.note:''}</div></div></div>`).join('')
+            : '<div class="empty-tip">今天还没记录数据，去工作管理记一笔吧</div>'}
+        </div>`;
+    }
+
+    function renderTodos() {
+      const todos = [
+        { id: 't_review', text: '完成今日数据复盘', module: 'work', tab: 'review' },
+        { id: 't_topic', text: '确认今日选题并拍摄', module: 'work', tab: 'topics' },
+        { id: 't_insp', text: '写一条今日思考', module: 'inspiration', tab: 'summary' },
+        { id: 't_script', text: '生成今日口播脚本', module: 'inspiration', tab: 'script' },
+        { id: 't_fit', text: '6:30 后健身+水煮餐', module: 'body', tab: 'plan' },
+        { id: 't_study', text: 'AI技能+英语10句', module: 'study', tab: 'ai' },
+        { id: 't_bill', text: '记录今日收支', module: 'finance', tab: 'today' }
+      ];
+      const done = store.get('todos', {});
+      return todos.map(t => {
+        const on = done[t.id];
+        return `<div class="todo-item">
+          <div class="todo-check ${on?'on':''}" onclick="toggleTodo('${t.id}')">${on?'✓':''}</div>
+          <div class="todo-text ${on?'done':''}">${t.text}</div>
+          <div class="todo-jump" onclick="switchModule('${t.module}');switchTab('${t.module}','${t.tab}')">去→</div>
+        </div>`;
+      }).join('');
+    }
+    function toggleTodo(id) {
+      const d = store.get('todos', {}); d[id] = !d[id]; store.set('todos', d); renderContent();
+    }
+    function toggleCheck(id) {
+      const ck = store.get('checkins', {});
+      const key = todayKey();
+      if (!ck[key]) ck[key] = [];
+      if (ck[key].includes(id)) { ck[key] = ck[key].filter(x => x !== id); }
+      else { ck[key].push(id); }
+      store.set('checkins', ck);
+      showToast(ck[key].includes(id) ? '打卡成功，继续保持！' : '已取消打卡');
+      renderContent();
+    }
+    function calcStreak(ck) {
+      let count = 0; const d = new Date();
+      // 若今天未打卡，从昨天起算
+      if (!(ck[todayKey()] && ck[todayKey()].length)) d.setDate(d.getDate() - 1);
+      while (true) {
+        const k = d.toISOString().slice(0,10);
+        if (ck[k] && ck[k].length) { count++; d.setDate(d.getDate() - 1); }
+        else break;
+      }
+      return count;
+    }
+
+    /* ============ 工作管理 ============ */
+    function renderWork(el) {
+      const tab = state.workTab;
+      if (tab === 'review') {
+        const records = store.get('reviews', []);
+        el.innerHTML = `
+          <div class="card section-intro"><p>每日记录抖音、小红书、视频号核心数据，周环比一目了然。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📊</span>今日数据录入</div>
+            <div class="form-row"><label class="form-label">平台</label><select id="revPlatform"><option>抖音</option><option>小红书</option><option>视频号</option></select></div>
+            <div class="form-row"><label class="form-label">播放量 / 阅读</label><input id="revView" type="number" placeholder="0" /></div>
+            <div class="form-row"><label class="form-label">点赞</label><input id="revLike" type="number" placeholder="0" /></div>
+            <div class="form-row"><label class="form-label">评论</label><input id="revCmt" type="number" placeholder="0" /></div>
+            <div class="form-row"><label class="form-label">涨粉 / 新增关注</label><input id="revFan" type="number" placeholder="0" /></div>
+            <div class="form-row"><label class="form-label">备注</label><input id="revNote" placeholder="例如：某条视频爆了" /></div>
+            <button class="btn btn-primary" onclick="saveReview()">保存今日数据</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📝</span>近期记录</div>
+            <div class="record-list">${records.length ? records.slice().reverse().map((r,i) => `
+              <div class="record-item"><div class="record-info">
+                <div class="record-title">${r.platform} · 播放 ${r.view} · 点赞 ${r.like}</div>
+                <div class="record-meta">${r.date} ${r.note ? '· ' + r.note : ''}</div></div>
+              <span class="record-del" onclick="delReview(${records.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无数据，先记录一条吧</div>'}</div>
+          </div>`;
+      } else if (tab === 'topics') {
+        const todayTopics = seededPick(topicPool, 4, 'topics');
+        el.innerHTML = `
+          <div class="card section-intro"><p>结合平台调性与娜美个人 IP，精选今日可直接拍或改写的选题。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🎬</span>今日选题参考</div>
+            ${todayTopics.map((t,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
+              <div class="list-title">${t.title}</div><div class="list-desc">${t.desc}</div><span class="tag tag-green">${t.tag}</span></div></div>`).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">💡</span>自拟选题</div>
+            <div class="form-row"><input id="customTopic" placeholder="输入你自己的选题..." /></div>
+            <button class="btn btn-primary" onclick="addCustom('customTopic','customTopics','今日选题已保存')">添加到今日选题</button>
+            <div class="record-list" style="margin-top:12px">${renderCustomList('customTopics')}</div>
+          </div>`;
+      } else if (tab === 'hot') {
+        const todayHot = seededPick(hotPool, 3, 'hot');
+        el.innerHTML = `
+          <div class="card section-intro"><p>抓取抖音热点宝、巨量算数及行业资讯，输出可关联三农/生活的热点。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🔥</span>今日行业 / 民生热点</div>
+            ${todayHot.map((h,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
+              <div class="list-title">${h.title}</div><div class="list-desc">${h.desc}</div><span class="tag tag-wood">${h.tag}</span></div></div>`).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🔗</span>视频来源</div>
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="openLink('https://hot.oceanengine.com/')">抖音热点宝</button>
+              <button class="btn btn-outline" onclick="openLink('https://trendinsight.oceanengine.com/')">巨量算数</button>
+              <button class="btn btn-outline" onclick="openLink('https://www.xiaohongshu.com/explore')">小红书</button>
+            </div>
+            <div class="list-desc" style="margin-top:10px">来源刷新于 ${todayKey()}</div>
+          </div>`;
+      } else if (tab === 'weekly') {
+        const records = store.get('reviews', []);
+        const thisWeek = records.filter(r => isThisWeek(r.date));
+        const sum = (arr, k) => arr.reduce((a,b)=>a+(+b[k]||0),0);
+        el.innerHTML = `
+          <div class="card section-intro"><p>每周六向领导提交，数据自动汇总，也可手动补充亮点与下周计划。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📈</span>本周数据汇总</div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-num">${thisWeek.length}</div><div class="stat-label">记录条数</div></div>
+              <div class="stat-box"><div class="stat-num">${formatK(sum(thisWeek,'view'))}</div><div class="stat-label">总播放</div></div>
+              <div class="stat-box"><div class="stat-num">${formatK(sum(thisWeek,'like'))}</div><div class="stat-label">总点赞</div></div>
+              <div class="stat-box"><div class="stat-num">${sum(thisWeek,'fan')}</div><div class="stat-label">新增粉丝</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📋</span>周报内容编辑</div>
+            <div class="form-row"><label class="form-label">本周重点工作</label><textarea id="wkWork" placeholder="完成了哪些平台内容发布、爆款视频、账号动作...">${store.get('wkWork','')}</textarea></div>
+            <div class="form-row"><label class="form-label">数据亮点</label><textarea id="wkData" placeholder="播放量、互动、涨粉等关键数据...">${store.get('wkData','')}</textarea></div>
+            <div class="form-row"><label class="form-label">问题与优化</label><textarea id="wkIssue" placeholder="遇到什么问题，下周如何优化...">${store.get('wkIssue','')}</textarea></div>
+            <div class="form-row"><label class="form-label">下周计划</label><textarea id="wkPlan" placeholder="下周发布计划、重点选题、目标...">${store.get('wkPlan','')}</textarea></div>
+            <button class="btn btn-primary" onclick="saveWeekly()">保存周报内容</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📤</span>导出文本</div>
+            <button class="btn btn-outline" onclick="exportWeekly()">复制周报文本</button>
+          </div>`;
+      }
+    }
+
+    /* ============ 灵感学习记录 ============ */
+    function renderInspiration(el) {
+      const tab = state.inspirationTab;
+      if (tab === 'sources') {
+        const daily = getDailyQuotes();
+        el.innerHTML = `
+          <div class="card" style="background: linear-gradient(135deg, #065f46, #10b981); border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <div class="card-title" style="color: #fff; margin-bottom: 0;"><span class="emoji">🌟</span>${daily.typeName}</div>
+              <span style="background: rgba(255,255,255,0.2); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px;">${todayKey()} 每日推送</span>
+            </div>
+            <p style="color: rgba(255,255,255,0.9); font-size: 13px; margin: 0;">每天3条智慧金句，为你的内容创作注入灵感</p>
+          </div>
+          ${daily.quotes.map((q, i) => `
+            <div class="card quote-card" style="border-left: 4px solid ${i===0?'#10b981':i===1?'#84cc16':'#34d399'};">
+              <div class="quote-text">"${q.quote}"</div>
+              <div class="quote-source">—— ${q.source}</div>
+              <div class="quote-insight">
+                <span class="emoji">💡</span> <strong>娜美灵感：</strong>${q.insight}
+              </div>
+            </div>`).join('')}
+          <div class="card">
+            <div class="card-title"><span class="emoji">🔄</span>切换类型</div>
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="switchQuoteType('mao')">🇨🇳 毛选智慧</button>
+              <button class="btn btn-outline" onclick="switchQuoteType('wangyangming')">☯️ 王阳明心学</button>
+              <button class="btn btn-outline" onclick="switchQuoteType('celebrity')">⭐ 名人名言</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">✍️</span>记录新灵感</div>
+            <div class="form-row"><input id="inspInput" placeholder="今天看到了什么值得记录的内容？" /></div>
+            <button class="btn btn-primary" onclick="addCustom('inspInput','inspirations','灵感已记录')">保存灵感</button>
+            <div class="record-list" style="margin-top:12px">${renderCustomList('inspirations')}</div>
+          </div>`;
+      } else if (tab === 'summary') {
+        el.innerHTML = `
+          <div class="card section-intro"><p>把碎片灵感提炼成可复用的内容方法论。写下思考后，可一键生成优化后的口播脚本。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🧠</span>今日思考总结</div>
+            <div class="form-row"><textarea id="thoughtInput" placeholder="今天我学到了什么？有什么可以沉淀为 IP 内容的观点？" style="min-height:120px">${store.get('todayThought','')}</textarea></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="saveThought()">💾 保存今日思考</button>
+              <button class="btn btn-outline" onclick="generateScriptFromThought()" style="background: linear-gradient(135deg, #eab308, #f59e0b); color: #422006; border: none;">✨ 一键生成脚本</button>
+            </div>
+            <div id="scriptOutput" class="script-output" style="display:none;"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📚</span>历史思考</div>
+            ${renderCustomList('thoughts')}
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🎬</span>已生成的脚本</div>
+            ${renderCustomList('generatedScripts')}
+          </div>`;
+      } else if (tab === 'script') {
+        const script = seededPick(scriptTemplates, 1, 'script')[0];
+        el.innerHTML = `
+          <div class="card section-intro"><p>结合娜美人设：农业推广负责人 + AI 工作流学习者 + 体态改善践行者。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🎤</span>今日灵感口播脚本</div>
+            <div class="list-item"><div class="bullet">钩</div><div class="list-content"><div class="list-title">黄金 3 秒</div><div class="list-desc">${script.hook}</div></div></div>
+            <div class="list-item"><div class="bullet">身</div><div class="list-content"><div class="list-title">中间内容</div><div class="list-desc">${script.body}</div></div></div>
+            <div class="list-item"><div class="bullet">尾</div><div class="list-content"><div class="list-title">行动号召</div><div class="list-desc">${script.cta}</div></div></div>
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="copyText('${escapeJs(script.hook+'\\n'+script.body+'\\n'+script.cta)}')">复制脚本</button>
+              <button class="btn btn-primary" onclick="refreshToday()">换一条</button>
+            </div>
+          </div>`;
+      } else if (tab === 'reading') {
+        const thought = seededPick(readingThoughts, 1, 'reading')[0];
+        el.innerHTML = `
+          <div class="card section-intro"><p>每日读书思考，把书中观点与个人 IP、工作、身材管理结合。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📖</span>${thought.book}</div>
+            <p style="line-height:1.8;font-size:14px;color:var(--text-sec)">${thought.thought}</p>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📝</span>我的读书思考</div>
+            <div class="form-row"><textarea id="readInput" placeholder="今天读了什么？有什么启发？">${store.get('todayReading','')}</textarea></div>
+            <button class="btn btn-primary" onclick="saveReading()">保存读书思考</button>
+            <div class="record-list" style="margin-top:12px">${renderCustomList('readings')}</div>
+          </div>`;
+      }
+    }
+
+    /* ============ 身材管理 ============ */
+    function renderBody(el) {
+      const tab = state.bodyTab;
+      if (tab === 'plan') {
+        const bf = store.get('bodyFat', { current: 28, target: 15, date: '' });
+        el.innerHTML = `
+          <div class="card section-intro"><p>身高 161cm / 95 斤，当前体脂约 ${bf.current}%，目标 15%。核心策略：体态矫正优先 + 渐进式力量训练 + 高蛋白饮食。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📉</span>更新今日体脂</div>
+            <div class="form-row"><label class="form-label">当前体脂 (%)</label><input id="bfInput" type="number" value="${bf.current}" placeholder="28" /></div>
+            <div class="form-row"><label class="form-label">目标体脂 (%)</label><input id="bfTarget" type="number" value="${bf.target}" placeholder="15" /></div>
+            <button class="btn btn-primary" onclick="saveBodyFat()">保存体脂数据</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🧘</span>体态改善（圆肩 / 驼背 / 骨盆前倾）</div>
+            <div class="list-item"><div class="bullet">1</div><div class="list-content"><div class="list-title">胸椎灵活性训练</div><div class="list-desc">猫牛式 2 分钟 + 胸椎旋转 每侧 10 次，改善驼背。</div></div></div>
+            <div class="list-item"><div class="bullet">2</div><div class="list-content"><div class="list-title">肩胛稳定</div><div class="list-desc">YTW 伸展 3 组 × 12 次，强化中下斜方肌，改善圆肩。</div></div></div>
+            <div class="list-item"><div class="bullet">3</div><div class="list-content"><div class="list-title">骨盆前倾调整</div><div class="list-desc">臀桥 3 组 × 15 次 + 死虫式 3 组 × 10 次，激活臀肌与核心。</div></div></div>
+            <div class="list-item"><div class="bullet">4</div><div class="list-content"><div class="list-title">日常提醒</div><div class="list-desc">每小时「收下巴 + 沉肩 + 收腹」30 秒，避免久坐体态回弹。</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🏋️</span>减脂塑形计划（28% → 15% 体脂）</div>
+            <div class="list-item"><div class="bullet">一</div><div class="list-content"><div class="list-title">力量训练（每周 3-4 次）</div><div class="list-desc">深蹲、硬拉、推举、划船等复合动作，优先保肌肉、提代谢。</div></div></div>
+            <div class="list-item"><div class="bullet">二</div><div class="list-content"><div class="list-title">低强度有氧（每周 3 次）</div><div class="list-desc">快走/爬坡/椭圆机 30-40 分钟，心率控制在 120-140。</div></div></div>
+            <div class="list-item"><div class="bullet">三</div><div class="list-content"><div class="list-title">HIIT（每周 1 次）</div><div class="list-desc">波比跳、开合跳、登山跑循环 20 分钟，突破平台期。</div></div></div>
+            <div class="list-item"><div class="bullet">四</div><div class="list-content"><div class="list-title">睡眠与恢复</div><div class="list-desc">保证 7-8 小时睡眠，肌肉恢复比训练更重要。</div></div></div>
+          </div>`;
+      } else if (tab === 'meal') {
+        el.innerHTML = `
+          <div class="card section-intro"><p>水煮蔬菜 + 足量蛋白质，简单可持续。每日蛋白质目标约 80-100g。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🥗</span>今日餐食计划</div>
+            <div class="list-item"><div class="bullet">早</div><div class="list-content"><div class="list-title">早餐</div><div class="list-desc">2 个水煮蛋 + 1 杯无糖豆浆 + 半根玉米</div></div></div>
+            <div class="list-item"><div class="bullet">午</div><div class="list-content"><div class="list-title">午餐</div><div class="list-desc">水煮西兰花/菠菜 + 鸡胸肉/虾仁 150g + 杂粮饭 100g</div></div></div>
+            <div class="list-item"><div class="bullet">晚</div><div class="list-content"><div class="list-title">晚餐（健身后）</div><div class="list-desc">水煮蔬菜大份 + 牛肉/鱼片 120g + 红薯 1 小个</div></div></div>
+            <div class="list-item"><div class="bullet">加</div><div class="list-content"><div class="list-title">加餐</div><div class="list-desc">希腊酸奶 1 杯 / 蛋白粉 1 勺 / 坚果 10g</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">💧</span>饮水与补剂</div>
+            <p style="line-height:1.8;font-size:14px;color:var(--text-sec)">每日饮水 2L+。训练日可补充蛋白粉 1 勺；非训练日优先从肉蛋奶获取蛋白质。避免含糖饮料。</p>
+          </div>`;
+      }
+    }
+
+    /* ============ 学习管理 ============ */
+    function renderStudy(el) {
+      const tab = state.studyTab;
+      if (tab === 'ai') {
+        const skills = seededPick(aiSkillPool, 3, 'ai');
+        el.innerHTML = `
+          <div class="card section-intro"><p>每天 1-3 条 AI 技能点，从提示词到工作流，逐步搭建娜美的 AI 系统。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🤖</span>今日 AI 技能点</div>
+            ${skills.map((s,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content"><div class="list-title">${s.title}</div><div class="list-desc">${s.desc}</div></div></div>`).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🛠️</span>我的 AI 实践记录</div>
+            <div class="form-row"><input id="aiInput" placeholder="今天用 AI 解决了什么问题？" /></div>
+            <button class="btn btn-primary" onclick="addCustom('aiInput','aiRecords','实践已记录')">记录实践</button>
+            <div class="record-list" style="margin-top:12px">${renderCustomList('aiRecords')}</div>
+          </div>`;
+      } else if (tab === 'english') {
+        const words = seededPick(englishPool, 10, 'english');
+        el.innerHTML = `
+          <div class="card section-intro"><p>每日 10 个单词 + 10 句口语，围绕内容运营、个人 IP、健身生活场景。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🗣️</span>今日单词与口语</div>
+            ${words.map((w,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
+              <div class="list-title">${w.word} <span style="font-weight:400;color:var(--text-sec)">(${w.meaning})</span></div>
+              <div class="list-desc">${w.sentence}</div>
+              <div class="list-desc" style="color:#059669;margin-top:2px">${w.cn}</div></div></div>`).join('')}
+            <button class="btn btn-outline" style="margin-top:10px" onclick="copyText('${escapeJs(words.map(w=>w.word+' '+w.meaning+'\\n'+w.sentence+'\\n'+w.cn).join('\\n\\n'))}')">复制今日英语</button>
+          </div>`;
+      }
+    }
+
+    /* ============ 财务管理 ============ */
+    function renderFinance(el) {
+      const tab = state.financeTab;
+      if (tab === 'today') {
+        const records = store.get('bills', []);
+        const income = records.filter(r=>r.type==='income').reduce((a,b)=>a+(+b.amount||0),0);
+        const expense = records.filter(r=>r.type==='expense').reduce((a,b)=>a+(+b.amount||0),0);
+        el.innerHTML = `
+          <div class="card section-intro"><p>记录每日收支，养成财务觉察习惯。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">💵</span>今日账单</div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-num" style="color:#059669">+${income.toFixed(2)}</div><div class="stat-label">今日收入</div></div>
+              <div class="stat-box"><div class="stat-num" style="color:#ef4444">-${expense.toFixed(2)}</div><div class="stat-label">今日支出</div></div>
+            </div>
+            <div class="form-row"><label class="form-label">类型</label><select id="billType"><option value="expense">支出</option><option value="income">收入</option></select></div>
+            <div class="form-row"><label class="form-label">金额</label><input id="billAmount" type="number" placeholder="0.00" /></div>
+            <div class="form-row"><label class="form-label">项目</label><input id="billItem" placeholder="例如：健身餐 / 工资 / 交通" /></div>
+            <button class="btn btn-primary" onclick="saveBill()">记一笔</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📒</span>近期账单</div>
+            <div class="record-list">${records.length ? records.slice().reverse().map((r,i) => `
+              <div class="record-item"><div class="record-info">
+                <div class="record-title">${r.type==='income'?'收入':'支出'} · ${r.item} · ${r.amount}</div>
+                <div class="record-meta">${r.date}</div></div>
+              <span class="record-del" onclick="delBill(${records.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无账单</div>'}</div>
+          </div>`;
+      } else if (tab === 'debt') {
+        const debts = store.get('debts', []);
+        const totalDebt = debts.reduce((a,b)=>a+(+b.balance||0),0);
+        el.innerHTML = `
+          <div class="card section-intro"><p>清晰列出负债，按利率和金额分配还款，先还高息，再还小额。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📉</span>负债总览</div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-num">${totalDebt.toFixed(2)}</div><div class="stat-label">剩余负债</div></div>
+              <div class="stat-box"><div class="stat-num">${debts.length}</div><div class="stat-label">负债笔数</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">➕</span>添加/更新负债</div>
+            <div class="form-row"><label class="form-label">名称</label><input id="debtName" placeholder="例如：信用卡 / 花呗 / 车贷" /></div>
+            <div class="form-row"><label class="form-label">剩余本金</label><input id="debtBalance" type="number" placeholder="0.00" /></div>
+            <div class="form-row"><label class="form-label">年利率 / 费率 (%)</label><input id="debtRate" type="number" placeholder="0" /></div>
+            <div class="form-row"><label class="form-label">每月可还总额</label><input id="monthlyRepay" type="number" placeholder="0.00" value="${store.get('monthlyRepay',0)||''}" /></div>
+            <button class="btn btn-primary" onclick="saveDebt()">保存负债信息</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🧮</span>还款分配建议</div>
+            <div class="record-list">${debts.length ? debts.slice().reverse().map((d,i) => `
+              <div class="record-item"><div class="record-info">
+                <div class="record-title">${d.name} · 余额 ${d.balance} · 利率 ${d.rate}%</div>
+                <div class="record-meta">${calcSuggestion(d)}</div></div>
+              <span class="record-del" onclick="delDebt(${debts.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">先添加负债，获取还款建议</div>'}</div>
+          </div>`;
+      }
+    }
+
+    /* ============ 工具函数 ============ */
+    function formatK(n) { if (n>=10000) return (n/10000).toFixed(1)+'w'; if (n>=1000) return (n/1000).toFixed(1)+'k'; return n||0; }
+    function isThisWeek(dateStr) { const d=new Date(dateStr); const now=new Date(); const start=new Date(now); start.setDate(now.getDate()-now.getDay()); start.setHours(0,0,0,0); return d>=start; }
+    function escapeJs(str) { return str.replace(/'/g,"\\'").replace(/\n/g,'\\n'); }
+    function seededPick(arr, n, salt) {
+      const seedStr = todayKey() + salt;
+      let seed = 0; for (let c of seedStr) seed = ((seed << 5) - seed) + c.charCodeAt(0);
+      const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const copy = [...arr]; const out = [];
+      for (let i=0; i<Math.min(n, copy.length); i++) { const idx = Math.floor(rand() * copy.length); out.push(copy.splice(idx, 1)[0]); }
+      return out;
+    }
+    function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+    function openLink(url) { window.open(url, '_blank'); }
+    function copyText(text) { navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板')); }
+
+    /* ============ 数据操作 ============ */
+    function saveReview() {
+      const record = { platform: document.getElementById('revPlatform').value, view: document.getElementById('revView').value||0, like: document.getElementById('revLike').value||0, cmt: document.getElementById('revCmt').value||0, fan: document.getElementById('revFan').value||0, note: document.getElementById('revNote').value, date: todayKey() };
+      const list = store.get('reviews', []); list.push(record); store.set('reviews', list); showToast('数据已保存'); renderContent();
+    }
+    function delReview(idx) { const list=store.get('reviews',[]); list.splice(idx,1); store.set('reviews',list); renderContent(); }
+    function saveWeekly() {
+      store.set('wkWork', document.getElementById('wkWork').value);
+      store.set('wkData', document.getElementById('wkData').value);
+      store.set('wkIssue', document.getElementById('wkIssue').value);
+      store.set('wkPlan', document.getElementById('wkPlan').value);
+      showToast('周报内容已保存');
+    }
+    function exportWeekly() {
+      const text = `【娜美周报 ${todayKey()}】\n一、本周重点工作\n${store.get('wkWork','')}\n\n二、数据亮点\n${store.get('wkData','')}\n\n三、问题与优化\n${store.get('wkIssue','')}\n\n四、下周计划\n${store.get('wkPlan','')}`;
+      copyText(text);
+    }
+
+    function addCustom(inputId, storeKey, toastMsg) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) return showToast('内容不能为空');
+      const list = store.get(storeKey, []); list.push({ text: val, date: todayKey() }); store.set(storeKey, list);
+      showToast(toastMsg); renderContent();
+    }
+    function renderCustomList(storeKey) {
+      const list = store.get(storeKey, []);
+      return list.length ? list.slice().reverse().map((item,i) => `
+        <div class="record-item"><div class="record-info">
+          <div class="record-title">${item.text}</div><div class="record-meta">${item.date||'历史'}</div></div>
+        <span class="record-del" onclick="delCustom('${storeKey}',${list.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无记录</div>';
+    }
+    function delCustom(storeKey, idx) { const list=store.get(storeKey,[]); list.splice(idx,1); store.set(storeKey,list); renderContent(); }
+
+    function saveThought() {
+      const val = document.getElementById('thoughtInput').value.trim();
+      if (!val) return showToast('内容不能为空');
+      store.set('todayThought', val);
+      const list = store.get('thoughts', []); list.push({ text: val, date: todayKey() }); store.set('thoughts', list);
+      showToast('今日思考已保存'); renderContent();
+    }
+    function saveReading() {
+      const val = document.getElementById('readInput').value.trim();
+      if (!val) return showToast('内容不能为空');
+      store.set('todayReading', val);
+      const list = store.get('readings', []); list.push({ text: val, date: todayKey() }); store.set('readings', list);
+      showToast('读书思考已保存'); renderContent();
+    }
+    function saveBodyFat() {
+      const current = parseFloat(document.getElementById('bfInput').value) || 28;
+      const target = parseFloat(document.getElementById('bfTarget').value) || 15;
+      store.set('bodyFat', { current, target, date: todayKey() });
+      showToast('体脂数据已保存'); renderContent();
+    }
+
+    function saveBill() {
+      const type = document.getElementById('billType').value;
+      const amount = parseFloat(document.getElementById('billAmount').value) || 0;
+      const item = document.getElementById('billItem').value.trim();
+      if (!amount || !item) return showToast('请填写完整');
+      const list = store.get('bills', []); list.push({ type, amount, item, date: todayKey() }); store.set('bills', list);
+      showToast('账单已记录'); renderContent();
+    }
+    function delBill(idx) { const list=store.get('bills',[]); list.splice(idx,1); store.set('bills',list); renderContent(); }
+
+    function saveDebt() {
+      const name = document.getElementById('debtName').value.trim();
+      const balance = parseFloat(document.getElementById('debtBalance').value) || 0;
+      const rate = parseFloat(document.getElementById('debtRate').value) || 0;
+      const monthly = parseFloat(document.getElementById('monthlyRepay').value) || 0;
+      if (!name || !balance) return showToast('请填写负债名称和余额');
+      const list = store.get('debts', []); list.push({ name, balance, rate, date: todayKey() }); store.set('debts', list);
+      store.set('monthlyRepay', monthly); showToast('负债已保存'); renderContent();
+    }
+    function delDebt(idx) { const list=store.get('debts',[]); list.splice(idx,1); store.set('debts',list); renderContent(); }
+    function calcSuggestion(debt) {
+      const monthly = store.get('monthlyRepay', 0);
+      if (!monthly) return '请设置每月可还总额';
+      if (debt.rate > 10) return '高息负债，建议优先集中偿还';
+      if (debt.balance < 5000) return '余额较小，可加速清零获得成就感';
+      return '常规分期，保持最低还款+额外定投';
+    }
+
+    function refreshToday() { renderContent(); showToast('今日内容已刷新'); }
+
+    /* 切换名言类型 */
+    let overrideQuoteType = null;
+    function switchQuoteType(type) {
+      overrideQuoteType = type;
+      renderContent();
+      const names = { mao: '🇨🇳 毛选智慧', wangyangming: '☯️ 王阳明心学', celebrity: '⭐ 名人名言' };
+      showToast('已切换到' + names[type]);
+    }
+
+    /* 获取每日名言（支持手动切换） */
+    function getDailyQuotes() {
+      const today = new Date();
+      const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+      let typeIndex;
+      if (overrideQuoteType === 'mao') typeIndex = 0;
+      else if (overrideQuoteType === 'wangyangming') typeIndex = 1;
+      else if (overrideQuoteType === 'celebrity') typeIndex = 2;
+      else typeIndex = dayOfYear % 3;
+
+      const types = ['mao', 'wangyangming', 'celebrity'];
+      const typeNames = { mao: '🇨🇳 毛选智慧', wangyangming: '☯️ 王阳明心学', celebrity: '⭐ 名人名言' };
+      const todayType = types[typeIndex];
+
+      let pool;
+      if (todayType === 'mao') pool = maoQuotes;
+      else if (todayType === 'wangyangming') pool = wangYangmingQuotes;
+      else pool = celebrityQuotes;
+
+      const quotes = seededPick(pool, 3, 'dailyQuote');
+      return { type: todayType, typeName: typeNames[todayType], quotes };
+    }
+
+    /* 一键生成优化脚本 */
+    function generateScriptFromThought() {
+      const thought = document.getElementById('thoughtInput').value.trim();
+      if (!thought) {
+        showToast('请先写下你的今日思考');
+        return;
+      }
+
+      // AI式的脚本优化逻辑（本地实现）
+      const script = optimizeToScript(thought);
+
+      // 显示结果
+      const outputEl = document.getElementById('scriptOutput');
+      if (outputEl) {
+        outputEl.innerHTML = `
+          <div class="script-section">
+            <span class="script-label">🎯 黄金3秒钩子</span>
+            <div class="script-content">${script.hook}</div>
+          </div>
+          <div class="script-section">
+            <span class="script-label">💬 正文内容</span>
+            <div class="script-content">${script.body}</div>
+          </div>
+          <div class="script-section">
+            <span class="script-label">🔥 行动号召(CTA)</span>
+            <div class="script-content">${script.cta}</div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;">
+            <button class="btn btn-primary" onclick="copyText('${escapeJs(script.hook + '\\n\\n' + script.body + '\\n\\n' + script.cta)}')">📋 复制完整脚本</button>
+            <button class="btn btn-outline" onclick="saveGeneratedScript()">💾 保存到脚本库</button>
+          </div>`;
+        outputEl.style.display = 'block';
+        // 滚动到输出区域
+        setTimeout(() => outputEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+      showToast('脚本已生成！');
+    }
+
+    /* 核心脚本优化引擎 */
+    function optimizeToScript(thought) {
+      // 提取关键信息
+      const sentences = thought.split(/[。！？\n]+/).filter(s => s.trim().length > 5);
+      const hasNumber = /\d+/.test(thought);
+      const hasQuestion = /[？?]/.test(thought);
+      const isWorkRelated = /工作|选题|数据|抖音|小红书|视频号|运营|推广|内容/.test(thought);
+      const isFitnessRelated = /健身|训练|体脂|饮食|水煮|蛋白|减脂|圆肩|驼背|骨盆/.test(thought);
+      const isAIRelated = /AI|人工智能|工作流|提示词|ChatGPT|技能|学习/.test(thought);
+      const isLifeRelated = /思考|感悟|成长|坚持|习惯|复盘|目标/.test(thought);
+
+      // 生成钩子
+      const hooks = [];
+      if (hasQuestion) hooks.push(`「${sentences[0] || '今天想问大家一个问题'}」`);
+      if (hasNumber) hooks.push(`「我只用了 ${thought.match(/\d+/)?.[0] || '1'} 天，就发现了这个秘密。」`);
+      hooks.push(`「${isWorkRelated ? '做内容运营' : isFitnessRelated ? '减肥减脂' : isAIRelated ? '学AI用AI' : '普通人'}最容易忽略的一件事...」`);
+      hooks.push(`「说一个可能会颠覆你认知的观点。」`);
+
+      // 生成正文
+      let bodyIntro = '';
+      if (isWorkRelated) bodyIntro = `作为中食农业的推广负责人，`;
+      else if (isFitnessRelated) bodyIntro = `身高161cm、95斤的我，`;
+      else if (isAIRelated) bodyIntro = `作为一个AI工作流小白，`;
+      else bodyIntro = `最近我一直在思考，`;
+
+      const bodyMain = thought.length > 100
+        ? `${bodyIntro}${sentences.slice(0, 3).join('。')}。以前我总觉得${isWorkRelated ? '做内容靠灵感' : isFitnessRelated ? '改变很难' : isAIRelated ? 'AI离我很远' : '想法只是想法'}，但现在我发现——`
+        : `${bodyIntro}${thought}。`;
+
+      const bodyInsight = [
+        `关键不在于你有多少资源，而在于你是否开始行动。`,
+        `我把这个方法总结成了3步：第一，明确目标；第二，拆解执行；第三，持续复盘。`,
+        `很多人卡在第一步，但其实最难的是"开始"这两个字。`,
+        `今天分享给你，希望对你也有启发。`
+      ];
+
+      // 生成CTA
+      const ctas = [];
+      if (isWorkRelated) ctas.push(`如果你也在做三农/农产品相关的运营，关注我，一起交流选题和数据复盘。`);
+      if (isFitnessRelated) ctas.push(`想知道我的详细训练计划和饮食搭配？评论区扣"计划"，我发给你。`);
+      if (isAIRelated) ctas.push(`AI小白想一起进步？关注我，每天分享一条实战经验。`);
+      ctas.push(`觉得有用的话点个赞，明天继续更新。`);
+      ctas.push(`你有什么想法？评论区告诉我，我们一起讨论。`);
+
+      return {
+        hook: hooks[Math.floor(Math.random() * hooks.length)],
+        body: bodyMain + '\n\n' + bodyInsight[Math.floor(Math.random() * bodyInsight.length)] + '\n\n' + (sentences[3] || `这就是我今天最想分享的内容。`),
+        cta: ctas[Math.floor(Math.random() * ctas.length)]
+      };
+    }
+
+    /* 保存生成的脚本 */
+    function saveGeneratedScript() {
+      const outputEl = document.getElementById('scriptOutput');
+      if (!outputEl) return;
+      const hookEl = outputEl.querySelector('.script-section:nth-child(1) .script-content');
+      const bodyEl = outputEl.querySelector('.script-section:nth-child(2) .script-content');
+      const ctaEl = outputEl.querySelector('.script-section:nth-child(3) .script-content');
+      if (!hookEl || !bodyEl || !ctaEl) return;
+
+      const scriptText = `【钩子】${hookEl.textContent}\n【正文】${bodyEl.textContent}\n【CTA】${ctaEl.textContent}`;
+      const list = store.get('generatedScripts', []);
+      list.push({ text: scriptText, date: todayKey() });
+      store.set('generatedScripts', list);
+      showToast('脚本已保存到脚本库！');
+    }
+
+    init();
+  </script>
+
+
+</body></html>
