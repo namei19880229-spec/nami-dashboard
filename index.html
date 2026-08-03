@@ -177,6 +177,23 @@
     .script-section:last-child { margin-bottom: 0; }
     .script-label { display: inline-block; background: #eab308; color: #422006; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
     .script-content { font-size: 14px; line-height: 1.8; color: var(--text); white-space: pre-wrap; }
+
+    /* 生活管理时间表 */
+    .schedule-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; border-bottom: 1px dashed #d1fae5; cursor: pointer; transition: .2s; }
+    .schedule-item:last-child { border-bottom: none; }
+    .schedule-item.done { background: var(--primary-soft); opacity: 0.85; }
+    .schedule-item.done .schedule-label { text-decoration: line-through; color: #6b7280; }
+    .schedule-time { font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 3px; }
+    .schedule-label { font-size: 14px; color: var(--text); }
+    .schedule-check { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .schedule-item.done .schedule-check { background: var(--primary); color: #fff; }
+
+    /* 英语学习打卡 */
+    .learn-item { cursor: pointer; transition: .2s; }
+    .learn-item.mastered { background: var(--primary-soft); opacity: 0.85; }
+    .learn-item.mastered .list-title { text-decoration: line-through; color: #6b7280; }
+    .learn-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 13px; font-weight: 700; flex-shrink: 0; margin-right: 10px; }
+    .learn-item.mastered .learn-check { background: var(--primary); color: #fff; }
   </style>
 </head>
 <body>
@@ -190,8 +207,8 @@
         <div class="nav-item active" data-module="overview" onclick="switchModule('overview')">
           <span class="icon">🏠</span><span class="label">今日概览</span>
         </div>
-        <div class="nav-item" data-module="work" onclick="switchModule('work')">
-          <span class="icon">💼</span><span class="label">工作管理</span>
+        <div class="nav-item" data-module="life" onclick="switchModule('life')">
+          <span class="icon">🌅</span><span class="label">生活管理</span>
         </div>
         <div class="nav-item" data-module="inspiration" onclick="switchModule('inspiration')">
           <span class="icon">💡</span><span class="label">灵感学习</span>
@@ -201,10 +218,13 @@
           <span class="nav-dot"></span>
         </div>
         <div class="nav-item" data-module="study" onclick="switchModule('study')">
-          <span class="icon">🤖</span><span class="label">学习管理</span>
+          <span class="icon">🗣️</span><span class="label">学习管理</span>
         </div>
         <div class="nav-item" data-module="finance" onclick="switchModule('finance')">
           <span class="icon">💰</span><span class="label">财务管理</span>
+        </div>
+        <div class="nav-item" data-module="diary" onclick="switchModule('diary')">
+          <span class="icon">📓</span><span class="label">今日日记</span>
         </div>
       </nav>
     </aside>
@@ -279,12 +299,12 @@
         <div class="card">
           <div class="card-title"><span class="emoji">🚀</span>快捷入口</div>
           <div class="quick-grid">
-            <div class="quick-card" onclick="switchModule('work');switchTab('work','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
-            <div class="quick-card" onclick="switchModule('inspiration');switchTab('inspiration','script')"><div class="q-emoji">🎤</div><div class="q-name">口播脚本</div></div>
+            <div class="quick-card" onclick="switchModule('life');switchTab('life','schedule')"><div class="q-emoji">⏰</div><div class="q-name">时间表</div></div>
+            <div class="quick-card" onclick="switchModule('life');switchTab('life','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
+            <div class="quick-card" onclick="switchModule('body');switchTab('body','workout')"><div class="q-emoji">🏋️</div><div class="q-name">运动打卡</div></div>
             <div class="quick-card" onclick="switchModule('body');switchTab('body','meal')"><div class="q-emoji">🥗</div><div class="q-name">今日餐食</div></div>
-            <div class="quick-card" onclick="switchModule('study');switchTab('study','ai')"><div class="q-emoji">🤖</div><div class="q-name">AI技能</div></div>
-            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语10句</div></div>
-            <div class="quick-card" onclick="switchModule('finance');switchTab('finance','today')"><div class="q-emoji">💰</div><div class="q-name">记一笔</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语学习</div></div>
+            <div class="quick-card" onclick="switchModule('diary');switchTab('diary','today')"><div class="q-emoji">📓</div><div class="q-name">今日日记</div></div>
           </div>
         </div>
 
@@ -334,24 +354,25 @@
   <script>
     /* ============ 状态与配置 ============ */
     const state = {
-      module: 'work',
-      workTab: 'review', inspirationTab: 'sources', bodyTab: 'plan', studyTab: 'ai', financeTab: 'today'
+      module: 'overview',
+      lifeTab: 'schedule', inspirationTab: 'sources', bodyTab: 'plan', studyTab: 'english', financeTab: 'today', diaryTab: 'today'
     };
 
     const moduleMeta = {
       overview: { title: '今日概览', sub: '甲木双鱼座 · 娜美的一天驾驶舱', tabs: [] },
-      work: { title: '工作管理', sub: '中食农业网络推广部日常运营', tabs: [
-        { key: 'review', label: '数据复盘' }, { key: 'topics', label: '今日选题' },
-        { key: 'hot', label: '行业热点' }, { key: 'weekly', label: '周报内容' } ]},
+      life: { title: '生活管理', sub: '全天节奏 · 一件事一件事完成', tabs: [
+        { key: 'schedule', label: '时间表' }, { key: 'check', label: '今日打卡' }, { key: 'topics', label: '今日选题' } ]},
       inspiration: { title: '灵感学习记录', sub: '沉淀想法 · 构建个人 IP', tabs: [
         { key: 'sources', label: '灵感来源' }, { key: 'summary', label: '思考总结' },
         { key: 'script', label: '口播脚本' }, { key: 'reading', label: '读书思考' } ]},
       body: { title: '身材管理', sub: '体态矫正 · 28%→15% 体脂', tabs: [
-        { key: 'plan', label: '训练计划' }, { key: 'meal', label: '每日餐食' } ]},
-      study: { title: '学习管理', sub: 'AI 技能 + 英文每日精进', tabs: [
-        { key: 'ai', label: 'AI 技能点' }, { key: 'english', label: '英语推送' } ]},
+        { key: 'plan', label: '训练计划' }, { key: 'workout', label: '运动打卡' }, { key: 'meal', label: '每日餐食' } ]},
+      study: { title: '学习管理', sub: '每日英语 · 单词+口语精进', tabs: [
+        { key: 'english', label: '英语学习' } ]},
       finance: { title: '财务管理', sub: '每日收支 · 负债还款分配', tabs: [
-        { key: 'today', label: '今日账单' }, { key: 'debt', label: '还款分配' } ]}
+        { key: 'today', label: '今日账单' }, { key: 'debt', label: '还款分配' } ]},
+      diary: { title: '今日日记', sub: '记录每一天 · 看见自己的成长', tabs: [
+        { key: 'today', label: '写日记' }, { key: 'history', label: '历史日记' } ]}
     };
 
     const store = {
@@ -502,14 +523,14 @@
       renderContent();
     }
     function renderTabs(tabs, moduleName) {
-      const keyMap = { work:'workTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab' };
+      const keyMap = { life:'lifeTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab', diary:'diaryTab' };
       const activeKey = state[keyMap[moduleName]];
       document.getElementById('topTabs').innerHTML = tabs.map(t =>
         `<div class="tab ${t.key === activeKey ? 'active' : ''}" onclick="switchTab('${moduleName}','${t.key}')">${t.label}</div>`
       ).join('');
     }
     function switchTab(moduleName, key) {
-      const keyMap = { work:'workTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab' };
+      const keyMap = { life:'lifeTab', inspiration:'inspirationTab', body:'bodyTab', study:'studyTab', finance:'financeTab', diary:'diaryTab' };
       state[keyMap[moduleName]] = key; renderTabs(moduleMeta[moduleName].tabs, moduleName); renderContent();
     }
 
@@ -518,11 +539,12 @@
       const el = document.getElementById('contentArea');
       const m = state.module;
       if (m === 'overview') renderOverview(el);
-      else if (m === 'work') renderWork(el);
+      else if (m === 'life') renderLife(el);
       else if (m === 'inspiration') renderInspiration(el);
       else if (m === 'body') renderBody(el);
       else if (m === 'study') renderStudy(el);
       else if (m === 'finance') renderFinance(el);
+      else if (m === 'diary') renderDiary(el);
     }
 
     /* ============ 今日概览 / 驾驶舱 ============ */
@@ -536,7 +558,17 @@
       const ck = store.get('checkins', {});
       const todayCk = ck[todayKey()] || [];
       const streak = calcStreak(ck);
-      const todayReviews = (store.get('reviews', [])).filter(r => r.date === todayKey());
+
+      const lifeChecks = store.get('lifeChecks', {});
+      const todayLifeChecks = lifeChecks[todayKey()] || [];
+      const lifeProgress = Math.round(todayLifeChecks.length / lifeSchedule.length * 100);
+
+      const todayWorkout = store.get('workouts', []).find(w => w.date === todayKey());
+      const todayMeal = store.get('meals', []).find(m => m.date === todayKey());
+      const englishChecks = store.get('englishChecks', {});
+      const todayEnglish = englishChecks[todayKey()] || [];
+      const todayDiary = store.get('diaries', []).find(d => d.date === todayKey());
+      const todayTopics = store.get('lifeTopics', []).filter(t => t.date === todayKey());
 
       const checkDefs = [
         { id: 'fit', emoji: '🌿', name: '健身打卡' },
@@ -586,12 +618,12 @@
         <div class="card">
           <div class="card-title"><span class="emoji">🚀</span>快捷入口</div>
           <div class="quick-grid">
-            <div class="quick-card" onclick="switchModule('work');switchTab('work','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
-            <div class="quick-card" onclick="switchModule('inspiration');switchTab('inspiration','script')"><div class="q-emoji">🎤</div><div class="q-name">口播脚本</div></div>
+            <div class="quick-card" onclick="switchModule('life');switchTab('life','schedule')"><div class="q-emoji">⏰</div><div class="q-name">时间表</div></div>
+            <div class="quick-card" onclick="switchModule('life');switchTab('life','topics')"><div class="q-emoji">🎬</div><div class="q-name">今日选题</div></div>
+            <div class="quick-card" onclick="switchModule('body');switchTab('body','workout')"><div class="q-emoji">🏋️</div><div class="q-name">运动打卡</div></div>
             <div class="quick-card" onclick="switchModule('body');switchTab('body','meal')"><div class="q-emoji">🥗</div><div class="q-name">今日餐食</div></div>
-            <div class="quick-card" onclick="switchModule('study');switchTab('study','ai')"><div class="q-emoji">🤖</div><div class="q-name">AI技能</div></div>
-            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语10句</div></div>
-            <div class="quick-card" onclick="switchModule('finance');switchTab('finance','today')"><div class="q-emoji">💰</div><div class="q-name">记一笔</div></div>
+            <div class="quick-card" onclick="switchModule('study');switchTab('study','english')"><div class="q-emoji">🗣️</div><div class="q-name">英语学习</div></div>
+            <div class="quick-card" onclick="switchModule('diary');switchTab('diary','today')"><div class="q-emoji">📓</div><div class="q-name">今日日记</div></div>
           </div>
         </div>
 
@@ -601,24 +633,37 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="emoji">📊</span>今日数据速览</div>
-          ${todayReviews.length ? todayReviews.map(r => `
-            <div class="list-item"><div class="bullet">${r.platform[0]}</div>
-              <div class="list-content"><div class="list-title">${r.platform} · 播放 ${r.view} · 赞 ${r.like}</div>
-              <div class="list-desc">涨粉 ${r.fan}${r.note?' · '+r.note:''}</div></div></div>`).join('')
-            : '<div class="empty-tip">今天还没记录数据，去工作管理记一笔吧</div>'}
+          <div class="card-title"><span class="emoji">🌅</span>今日生活打卡</div>
+          <div class="stats-grid" style="margin-bottom:10px;">
+            <div class="stat-box"><div class="stat-num">${lifeProgress}%</div><div class="stat-label">时间表完成</div></div>
+            <div class="stat-box"><div class="stat-num">${todayLifeChecks.length}/${lifeSchedule.length}</div><div class="stat-label">已打卡时段</div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outline" onclick="switchModule('life');switchTab('life','schedule')">去时间表打卡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><span class="emoji">🎯</span>今日重点</span>
+          </div>
+          <div class="list-item"><div class="bullet">🏋️</div><div class="list-content"><div class="list-title">运动打卡</div><div class="list-desc">${todayWorkout?'胳膊'+todayWorkout.arm+' · 后背'+todayWorkout.back+' · 臀腿'+todayWorkout.hipLeg+' · 爬坡'+todayWorkout.climb+'分钟':'还没记录运动'}</div></div></div>
+          <div class="list-item"><div class="bullet">🥗</div><div class="list-content"><div class="list-title">今日餐食</div><div class="list-desc">${todayMeal?'早餐：'+todayMeal.breakfast+' | 午餐：'+todayMeal.lunch:'还没记录餐食'}</div></div></div>
+          <div class="list-item"><div class="bullet">🗣️</div><div class="list-content"><div class="list-title">英语学习</div><div class="list-desc">已掌握 ${todayEnglish.length}/10</div></div></div>
+          <div class="list-item"><div class="bullet">📓</div><div class="list-content"><div class="list-title">今日日记</div><div class="list-desc">${todayDiary?'已记录 '+todayDiary.mood:'还没写日记'}</div></div></div>
+          <div class="list-item"><div class="bullet">🎬</div><div class="list-content"><div class="list-title">今日选题</div><div class="list-desc">${todayTopics.length?todayTopics.map(t=>t.text).join('、'):'还没有选题'}</div></div></div>
         </div>`;
     }
 
     function renderTodos() {
       const todos = [
-        { id: 't_review', text: '完成今日数据复盘', module: 'work', tab: 'review' },
-        { id: 't_topic', text: '确认今日选题并拍摄', module: 'work', tab: 'topics' },
-        { id: 't_insp', text: '写一条今日思考', module: 'inspiration', tab: 'summary' },
-        { id: 't_script', text: '生成今日口播脚本', module: 'inspiration', tab: 'script' },
-        { id: 't_fit', text: '6:30 后健身+水煮餐', module: 'body', tab: 'plan' },
-        { id: 't_study', text: 'AI技能+英语10句', module: 'study', tab: 'ai' },
-        { id: 't_bill', text: '记录今日收支', module: 'finance', tab: 'today' }
+        { id: 't_wake', text: '8点起床', module: 'life', tab: 'schedule' },
+        { id: 't_topic', text: '10:30 确认今日选题', module: 'life', tab: 'topics' },
+        { id: 't_workout', text: '18:30-20:30 运动打卡', module: 'body', tab: 'workout' },
+        { id: 't_reading', text: '22:00-23:30 读书时间', module: 'life', tab: 'schedule' },
+        { id: 't_diary', text: '写今日日记', module: 'diary', tab: 'today' },
+        { id: 't_meal', text: '记录今日餐食', module: 'body', tab: 'meal' },
+        { id: 't_english', text: '学习英语单词/口语', module: 'study', tab: 'english' }
       ];
       const done = store.get('todos', {});
       return todos.map(t => {
@@ -655,90 +700,77 @@
       return count;
     }
 
-    /* ============ 工作管理 ============ */
-    function renderWork(el) {
-      const tab = state.workTab;
-      if (tab === 'review') {
-        const records = store.get('reviews', []);
+    /* ============ 生活管理 ============ */
+    const lifeSchedule = [
+      { time: '08:00', label: '起床', icon: '🌅' },
+      { time: '10:00', label: '喝水 + 开会 + 复盘昨日数据', icon: '💧' },
+      { time: '10:30', label: '近日热点 + 今日选题（1-3条）', icon: '🔥' },
+      { time: '11:00', label: '喝水 + 工作流', icon: '💧' },
+      { time: '12:00-13:00', label: '午餐午休时间', icon: '🍱' },
+      { time: '13:00-14:30', label: '脚本修改调整', icon: '✍️' },
+      { time: '15:00-17:00', label: '学习时间', icon: '📚' },
+      { time: '18:00', label: '晚餐时间', icon: '🍽️' },
+      { time: '18:30-20:30', label: '运动时间', icon: '🏋️' },
+      { time: '21:00', label: '到家洗漱', icon: '🚿' },
+      { time: '22:00-23:30', label: '读书时间', icon: '📖' },
+      { time: '24:00', label: '睡觉', icon: '🌙' }
+    ];
+
+    function renderLife(el) {
+      const tab = state.lifeTab;
+      const lifeChecks = store.get('lifeChecks', {});
+      const todayChecks = lifeChecks[todayKey()] || [];
+      const topics = store.get('lifeTopics', []).filter(t => t.date === todayKey());
+
+      if (tab === 'schedule') {
         el.innerHTML = `
-          <div class="card section-intro"><p>每日记录抖音、小红书、视频号核心数据，周环比一目了然。</p></div>
+          <div class="card section-intro"><p>按自己的节奏，一件一件完成。做到了就点「完成」，没有做到也没关系，明天继续。</p></div>
           <div class="card">
-            <div class="card-title"><span class="emoji">📊</span>今日数据录入</div>
-            <div class="form-row"><label class="form-label">平台</label><select id="revPlatform"><option>抖音</option><option>小红书</option><option>视频号</option></select></div>
-            <div class="form-row"><label class="form-label">播放量 / 阅读</label><input id="revView" type="number" placeholder="0" /></div>
-            <div class="form-row"><label class="form-label">点赞</label><input id="revLike" type="number" placeholder="0" /></div>
-            <div class="form-row"><label class="form-label">评论</label><input id="revCmt" type="number" placeholder="0" /></div>
-            <div class="form-row"><label class="form-label">涨粉 / 新增关注</label><input id="revFan" type="number" placeholder="0" /></div>
-            <div class="form-row"><label class="form-label">备注</label><input id="revNote" placeholder="例如：某条视频爆了" /></div>
-            <button class="btn btn-primary" onclick="saveReview()">保存今日数据</button>
+            <div class="card-title"><span class="emoji">⏰</span>今日时间表</div>
+            ${lifeSchedule.map(s => {
+              const done = todayChecks.includes(s.time);
+              return `<div class="schedule-item ${done?'done':''}" onclick="toggleLifeCheck('${s.time}')">
+                <div class="schedule-info">
+                  <div class="schedule-time">${s.icon} ${s.time}</div>
+                  <div class="schedule-label">${s.label}</div>
+                </div>
+                <div class="schedule-check">${done?'✓':'○'}</div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (tab === 'check') {
+        const total = lifeSchedule.length;
+        const done = todayChecks.length;
+        const pct = Math.round(done/total*100);
+        el.innerHTML = `
+          <div class="card section-intro"><p>今天已完成 ${done}/${total} 个时间段，进度 ${pct}%。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">✅</span>今日打卡进度</div>
+            <div class="ring" style="width:120px;height:120px;background:conic-gradient(var(--primary) ${pct*3.6}deg, #e6f7ef 0deg);margin:0 auto 16px;">
+              <span class="ring-txt" style="font-size:24px;">${pct}%</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-num">${done}</div><div class="stat-label">已完成</div></div>
+              <div class="stat-box"><div class="stat-num">${total-done}</div><div class="stat-label">待完成</div></div>
+            </div>
           </div>
           <div class="card">
-            <div class="card-title"><span class="emoji">📝</span>近期记录</div>
-            <div class="record-list">${records.length ? records.slice().reverse().map((r,i) => `
-              <div class="record-item"><div class="record-info">
-                <div class="record-title">${r.platform} · 播放 ${r.view} · 点赞 ${r.like}</div>
-                <div class="record-meta">${r.date} ${r.note ? '· ' + r.note : ''}</div></div>
-              <span class="record-del" onclick="delReview(${records.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无数据，先记录一条吧</div>'}</div>
+            <div class="card-title"><span class="emoji">📋</span>完成情况</div>
+            ${lifeSchedule.map(s => `<div class="list-item"><div class="bullet">${todayChecks.includes(s.time)?'✓':s.icon}</div>
+              <div class="list-content"><div class="list-title">${s.time} ${s.label}</div></div></div>`).join('')}
           </div>`;
       } else if (tab === 'topics') {
-        const todayTopics = seededPick(topicPool, 4, 'topics');
         el.innerHTML = `
-          <div class="card section-intro"><p>结合平台调性与娜美个人 IP，精选今日可直接拍或改写的选题。</p></div>
+          <div class="card section-intro"><p>每天早上 10:30 左右确定今日选题，1-3 条即可，不贪多。</p></div>
           <div class="card">
-            <div class="card-title"><span class="emoji">🎬</span>今日选题参考</div>
-            ${todayTopics.map((t,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
-              <div class="list-title">${t.title}</div><div class="list-desc">${t.desc}</div><span class="tag tag-green">${t.tag}</span></div></div>`).join('')}
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">💡</span>自拟选题</div>
-            <div class="form-row"><input id="customTopic" placeholder="输入你自己的选题..." /></div>
-            <button class="btn btn-primary" onclick="addCustom('customTopic','customTopics','今日选题已保存')">添加到今日选题</button>
-            <div class="record-list" style="margin-top:12px">${renderCustomList('customTopics')}</div>
-          </div>`;
-      } else if (tab === 'hot') {
-        const todayHot = seededPick(hotPool, 3, 'hot');
-        el.innerHTML = `
-          <div class="card section-intro"><p>抓取抖音热点宝、巨量算数及行业资讯，输出可关联三农/生活的热点。</p></div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">🔥</span>今日行业 / 民生热点</div>
-            ${todayHot.map((h,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
-              <div class="list-title">${h.title}</div><div class="list-desc">${h.desc}</div><span class="tag tag-wood">${h.tag}</span></div></div>`).join('')}
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">🔗</span>视频来源</div>
-            <div class="btn-row">
-              <button class="btn btn-outline" onclick="openLink('https://hot.oceanengine.com/')">抖音热点宝</button>
-              <button class="btn btn-outline" onclick="openLink('https://trendinsight.oceanengine.com/')">巨量算数</button>
-              <button class="btn btn-outline" onclick="openLink('https://www.xiaohongshu.com/explore')">小红书</button>
-            </div>
-            <div class="list-desc" style="margin-top:10px">来源刷新于 ${todayKey()}</div>
-          </div>`;
-      } else if (tab === 'weekly') {
-        const records = store.get('reviews', []);
-        const thisWeek = records.filter(r => isThisWeek(r.date));
-        const sum = (arr, k) => arr.reduce((a,b)=>a+(+b[k]||0),0);
-        el.innerHTML = `
-          <div class="card section-intro"><p>每周六向领导提交，数据自动汇总，也可手动补充亮点与下周计划。</p></div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">📈</span>本周数据汇总</div>
-            <div class="stats-grid">
-              <div class="stat-box"><div class="stat-num">${thisWeek.length}</div><div class="stat-label">记录条数</div></div>
-              <div class="stat-box"><div class="stat-num">${formatK(sum(thisWeek,'view'))}</div><div class="stat-label">总播放</div></div>
-              <div class="stat-box"><div class="stat-num">${formatK(sum(thisWeek,'like'))}</div><div class="stat-label">总点赞</div></div>
-              <div class="stat-box"><div class="stat-num">${sum(thisWeek,'fan')}</div><div class="stat-label">新增粉丝</div></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">📋</span>周报内容编辑</div>
-            <div class="form-row"><label class="form-label">本周重点工作</label><textarea id="wkWork" placeholder="完成了哪些平台内容发布、爆款视频、账号动作...">${store.get('wkWork','')}</textarea></div>
-            <div class="form-row"><label class="form-label">数据亮点</label><textarea id="wkData" placeholder="播放量、互动、涨粉等关键数据...">${store.get('wkData','')}</textarea></div>
-            <div class="form-row"><label class="form-label">问题与优化</label><textarea id="wkIssue" placeholder="遇到什么问题，下周如何优化...">${store.get('wkIssue','')}</textarea></div>
-            <div class="form-row"><label class="form-label">下周计划</label><textarea id="wkPlan" placeholder="下周发布计划、重点选题、目标...">${store.get('wkPlan','')}</textarea></div>
-            <button class="btn btn-primary" onclick="saveWeekly()">保存周报内容</button>
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">📤</span>导出文本</div>
-            <button class="btn btn-outline" onclick="exportWeekly()">复制周报文本</button>
+            <div class="card-title"><span class="emoji">🎬</span>今日选题（${topics.length}/3）</div>
+            ${topics.length ? topics.map((t,i) => `
+              <div class="record-item"><div class="record-info"><div class="record-title">${i+1}. ${t.text}</div></div>
+              <span class="record-del" onclick="delLifeTopic(${store.get('lifeTopics', []).indexOf(t)})">删除</span></div>`).join('') : '<div class="empty-tip">今天还没有选题，下面添加 1-3 条</div>'}
+            ${topics.length < 3 ? `
+            <div class="form-row" style="margin-top:12px;"><input id="lifeTopicInput" placeholder="输入今日选题..." /></div>
+            <button class="btn btn-primary" onclick="addLifeTopic()">添加选题</button>
+            ` : '<div class="empty-tip" style="margin-top:12px;">今日选题已满 3 条</div>'}
           </div>`;
       }
     }
@@ -856,53 +888,101 @@
             <div class="list-item"><div class="bullet">三</div><div class="list-content"><div class="list-title">HIIT（每周 1 次）</div><div class="list-desc">波比跳、开合跳、登山跑循环 20 分钟，突破平台期。</div></div></div>
             <div class="list-item"><div class="bullet">四</div><div class="list-content"><div class="list-title">睡眠与恢复</div><div class="list-desc">保证 7-8 小时睡眠，肌肉恢复比训练更重要。</div></div></div>
           </div>`;
+      } else if (tab === 'workout') {
+        const todayWorkout = store.get('workouts', []).find(w => w.date === todayKey()) || { arm: '', back: '', hipLeg: '', climb: '', other: '' };
+        const records = store.get('workouts', []);
+        el.innerHTML = `
+          <div class="card section-intro"><p>记录每天的运动细节，拉背、臀腿、爬坡，一项一项完成。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🏋️</span>今日运动打卡</div>
+            <div class="stats-grid">
+              <div class="form-row"><label class="form-label">拉背 - 胳膊（个）</label><input id="woArm" type="number" value="${todayWorkout.arm}" placeholder="0" /></div>
+              <div class="form-row"><label class="form-label">拉背 - 后背（个）</label><input id="woBack" type="number" value="${todayWorkout.back}" placeholder="0" /></div>
+              <div class="form-row"><label class="form-label">拉背 - 臀腿（个）</label><input id="woHipLeg" type="number" value="${todayWorkout.hipLeg}" placeholder="0" /></div>
+              <div class="form-row"><label class="form-label">爬坡时长（分钟）</label><input id="woClimb" type="number" value="${todayWorkout.climb}" placeholder="0" /></div>
+            </div>
+            <div class="form-row"><label class="form-label">其余运动</label><textarea id="woOther" placeholder="例如：瑜伽20分钟、散步30分钟...">${todayWorkout.other}</textarea></div>
+            <button class="btn btn-primary" onclick="saveWorkout()">保存今日运动</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📝</span>近期运动记录</div>
+            <div class="record-list">${records.length ? records.slice().reverse().map((w,i) => `
+              <div class="record-item"><div class="record-info">
+                <div class="record-title">${w.date} · 胳膊${w.arm||0} · 后背${w.back||0} · 臀腿${w.hipLeg||0} · 爬坡${w.climb||0}分钟</div>
+                <div class="record-meta">${w.other||'无其他运动'}</div></div>
+              <span class="record-del" onclick="delWorkout(${records.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无运动记录</div>'}</div>
+          </div>`;
       } else if (tab === 'meal') {
+        const todayMeal = store.get('meals', []).find(m => m.date === todayKey()) || { breakfast: '', lunch: '', dinner: '', snack: '' };
         el.innerHTML = `
           <div class="card section-intro"><p>水煮蔬菜 + 足量蛋白质，简单可持续。每日蛋白质目标约 80-100g。</p></div>
           <div class="card">
-            <div class="card-title"><span class="emoji">🥗</span>今日餐食计划</div>
+            <div class="card-title"><span class="emoji">🥗</span>今日实际吃了什么</div>
+            <div class="form-row"><label class="form-label">早餐</label><input id="mealBreakfast" value="${todayMeal.breakfast}" placeholder="例如：2个水煮蛋 + 无糖豆浆" /></div>
+            <div class="form-row"><label class="form-label">午餐</label><input id="mealLunch" value="${todayMeal.lunch}" placeholder="例如：水煮西兰花 + 鸡胸肉150g + 杂粮饭" /></div>
+            <div class="form-row"><label class="form-label">晚餐</label><input id="mealDinner" value="${todayMeal.dinner}" placeholder="例如：水煮蔬菜 + 牛肉120g + 红薯" /></div>
+            <div class="form-row"><label class="form-label">加餐</label><input id="mealSnack" value="${todayMeal.snack}" placeholder="例如：希腊酸奶1杯 / 蛋白粉1勺" /></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="saveMeal()">保存今日餐食</button>
+              <button class="btn btn-outline" onclick="analyzeMeal()">🧠 分析总结</button>
+            </div>
+            <div id="mealAnalysis" style="display:none;margin-top:14px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">🍽️</span>参考餐食计划</div>
             <div class="list-item"><div class="bullet">早</div><div class="list-content"><div class="list-title">早餐</div><div class="list-desc">2 个水煮蛋 + 1 杯无糖豆浆 + 半根玉米</div></div></div>
             <div class="list-item"><div class="bullet">午</div><div class="list-content"><div class="list-title">午餐</div><div class="list-desc">水煮西兰花/菠菜 + 鸡胸肉/虾仁 150g + 杂粮饭 100g</div></div></div>
             <div class="list-item"><div class="bullet">晚</div><div class="list-content"><div class="list-title">晚餐（健身后）</div><div class="list-desc">水煮蔬菜大份 + 牛肉/鱼片 120g + 红薯 1 小个</div></div></div>
             <div class="list-item"><div class="bullet">加</div><div class="list-content"><div class="list-title">加餐</div><div class="list-desc">希腊酸奶 1 杯 / 蛋白粉 1 勺 / 坚果 10g</div></div></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">💧</span>饮水与补剂</div>
-            <p style="line-height:1.8;font-size:14px;color:var(--text-sec)">每日饮水 2L+。训练日可补充蛋白粉 1 勺；非训练日优先从肉蛋奶获取蛋白质。避免含糖饮料。</p>
           </div>`;
       }
     }
 
     /* ============ 学习管理 ============ */
     function renderStudy(el) {
-      const tab = state.studyTab;
-      if (tab === 'ai') {
-        const skills = seededPick(aiSkillPool, 3, 'ai');
-        el.innerHTML = `
-          <div class="card section-intro"><p>每天 1-3 条 AI 技能点，从提示词到工作流，逐步搭建娜美的 AI 系统。</p></div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">🤖</span>今日 AI 技能点</div>
-            ${skills.map((s,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content"><div class="list-title">${s.title}</div><div class="list-desc">${s.desc}</div></div></div>`).join('')}
+      const words = seededPick(englishPool, 5, 'englishWords');
+      const sentences = seededPick(englishPool, 5, 'englishSentences');
+      const checks = store.get('englishChecks', {});
+      const todayChecks = checks[todayKey()] || [];
+      const mastered = todayChecks.length;
+      const total = words.length + sentences.length;
+
+      el.innerHTML = `
+        <div class="card section-intro"><p>每日 5 个单词 + 5 句口语，掌握一个就勾一个。坚持一年，词汇量和口语表达会有质变。</p></div>
+        <div class="card">
+          <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><span class="emoji">🗣️</span>今日英语</span>
+            <span class="tag tag-green">已掌握 ${mastered}/${total}</span>
           </div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">🛠️</span>我的 AI 实践记录</div>
-            <div class="form-row"><input id="aiInput" placeholder="今天用 AI 解决了什么问题？" /></div>
-            <button class="btn btn-primary" onclick="addCustom('aiInput','aiRecords','实践已记录')">记录实践</button>
-            <div class="record-list" style="margin-top:12px">${renderCustomList('aiRecords')}</div>
-          </div>`;
-      } else if (tab === 'english') {
-        const words = seededPick(englishPool, 10, 'english');
-        el.innerHTML = `
-          <div class="card section-intro"><p>每日 10 个单词 + 10 句口语，围绕内容运营、个人 IP、健身生活场景。</p></div>
-          <div class="card">
-            <div class="card-title"><span class="emoji">🗣️</span>今日单词与口语</div>
-            ${words.map((w,i) => `<div class="list-item"><div class="bullet">${i+1}</div><div class="list-content">
-              <div class="list-title">${w.word} <span style="font-weight:400;color:var(--text-sec)">(${w.meaning})</span></div>
-              <div class="list-desc">${w.sentence}</div>
-              <div class="list-desc" style="color:#059669;margin-top:2px">${w.cn}</div></div></div>`).join('')}
-            <button class="btn btn-outline" style="margin-top:10px" onclick="copyText('${escapeJs(words.map(w=>w.word+' '+w.meaning+'\\n'+w.sentence+'\\n'+w.cn).join('\\n\\n'))}')">复制今日英语</button>
-          </div>`;
-      }
+          <div class="stats-grid" style="margin-bottom:14px;">
+            <div class="stat-box"><div class="stat-num">${Math.round(mastered/total*100)||0}%</div><div class="stat-label">今日进度</div></div>
+            <div class="stat-box"><div class="stat-num">${mastered}</div><div class="stat-label">已掌握</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="emoji">📖</span>每日单词 5 个</div>
+          ${words.map((w,i) => `
+            <div class="list-item learn-item ${todayChecks.includes('w'+i)?'mastered':''}" onclick="toggleEnglishCheck('w${i}')">
+              <div class="learn-check">${todayChecks.includes('w'+i)?'✓':''}</div>
+              <div class="list-content">
+                <div class="list-title">${w.word} <span style="font-weight:400;color:var(--text-sec)">(${w.meaning})</span></div>
+                <div class="list-desc">${w.sentence}</div>
+                <div class="list-desc" style="color:#059669;margin-top:2px">${w.cn}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="emoji">💬</span>每日口语 5 句</div>
+          ${sentences.map((w,i) => `
+            <div class="list-item learn-item ${todayChecks.includes('s'+i)?'mastered':''}" onclick="toggleEnglishCheck('s${i}')">
+              <div class="learn-check">${todayChecks.includes('s'+i)?'✓':''}</div>
+              <div class="list-content">
+                <div class="list-title">${w.sentence}</div>
+                <div class="list-desc" style="color:#059669;margin-top:2px">${w.cn}</div>
+              </div>
+            </div>`).join('')}
+          <button class="btn btn-outline" style="margin-top:10px" onclick="copyText('${escapeJs(words.map(w=>w.word+' '+w.meaning).join('\\n')+'\\n\\n'+sentences.map(w=>w.sentence+'\\n'+w.cn).join('\\n\\n'))}')">复制今日英语</button>
+        </div>`;
     }
 
     /* ============ 财务管理 ============ */
@@ -964,6 +1044,55 @@
       }
     }
 
+    /* ============ 今日日记 ============ */
+    function renderDiary(el) {
+      const tab = state.diaryTab;
+      const diaries = store.get('diaries', []);
+      const todayDiary = diaries.find(d => d.date === todayKey());
+
+      if (tab === 'today') {
+        el.innerHTML = `
+          <div class="card section-intro"><p>每天睡前花几分钟记录今天。不需要写很多，真实就好。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📓</span>${todayKey()} 今日日记</div>
+            <div class="form-row"><label class="form-label">天气</label>
+              <select id="diaryWeather">
+                <option value="sunny" ${todayDiary&&todayDiary.weather==='sunny'?'selected':''}>☀️ 晴天</option>
+                <option value="cloudy" ${todayDiary&&todayDiary.weather==='cloudy'?'selected':''}>☁️ 多云</option>
+                <option value="overcast" ${todayDiary&&todayDiary.weather==='overcast'?'selected':''}>🌥️ 阴天</option>
+                <option value="rainy" ${todayDiary&&todayDiary.weather==='rainy'?'selected':''}>🌧️ 雨天</option>
+              </select>
+            </div>
+            <div class="form-row"><label class="form-label">心情</label>
+              <select id="diaryMood">
+                <option value="happy" ${todayDiary&&todayDiary.mood==='happy'?'selected':''}>😊 开心</option>
+                <option value="calm" ${todayDiary&&todayDiary.mood==='calm'?'selected':''}>😌 平静</option>
+                <option value="tired" ${todayDiary&&todayDiary.mood==='tired'?'selected':''}>😴 疲惫</option>
+                <option value="anxious" ${todayDiary&&todayDiary.mood==='anxious'?'selected':''}>😰 焦虑</option>
+                <option value="excited" ${todayDiary&&todayDiary.mood==='excited'?'selected':''}>🤩 兴奋</option>
+              </select>
+            </div>
+            <div class="form-row"><label class="form-label">日记内容</label><textarea id="diaryContent" placeholder="今天发生了什么？有什么感受？" style="min-height:140px;">${todayDiary?todayDiary.content:''}</textarea></div>
+            <button class="btn btn-primary" onclick="saveDiary()">保存今日日记</button>
+          </div>`;
+      } else if (tab === 'history') {
+        el.innerHTML = `
+          <div class="card section-intro"><p>回看过去的每一天，你会发现自己走了多远。</p></div>
+          <div class="card">
+            <div class="card-title"><span class="emoji">📚</span>历史日记</div>
+            ${diaries.length ? diaries.slice().reverse().map((d,i) => `
+              <div class="record-item" style="align-items:flex-start;flex-direction:column;gap:6px;">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span class="record-title">${d.date}</span>
+                  <span class="tag tag-green">${{sunny:'☀️晴天',cloudy:'☁️多云',overcast:'🌥️阴天',rainy:'🌧️雨天'}[d.weather]}</span>
+                  <span class="tag tag-wood">${{happy:'😊开心',calm:'😌平静',tired:'😴疲惫',anxious:'😰焦虑',excited:'🤩兴奋'}[d.mood]}</span>
+                </div>
+                <div class="record-meta" style="line-height:1.6;white-space:pre-wrap;">${d.content}</div>
+              </div>`).join('') : '<div class="empty-tip">还没有日记，先去「写日记」吧</div>'}
+          </div>`;
+      }
+    }
+
     /* ============ 工具函数 ============ */
     function formatK(n) { if (n>=10000) return (n/10000).toFixed(1)+'w'; if (n>=1000) return (n/1000).toFixed(1)+'k'; return n||0; }
     function isThisWeek(dateStr) { const d=new Date(dateStr); const now=new Date(); const start=new Date(now); start.setDate(now.getDate()-now.getDay()); start.setHours(0,0,0,0); return d>=start; }
@@ -981,23 +1110,8 @@
     function copyText(text) { navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板')); }
 
     /* ============ 数据操作 ============ */
-    function saveReview() {
-      const record = { platform: document.getElementById('revPlatform').value, view: document.getElementById('revView').value||0, like: document.getElementById('revLike').value||0, cmt: document.getElementById('revCmt').value||0, fan: document.getElementById('revFan').value||0, note: document.getElementById('revNote').value, date: todayKey() };
-      const list = store.get('reviews', []); list.push(record); store.set('reviews', list); showToast('数据已保存'); renderContent();
-    }
-    function delReview(idx) { const list=store.get('reviews',[]); list.splice(idx,1); store.set('reviews',list); renderContent(); }
-    function saveWeekly() {
-      store.set('wkWork', document.getElementById('wkWork').value);
-      store.set('wkData', document.getElementById('wkData').value);
-      store.set('wkIssue', document.getElementById('wkIssue').value);
-      store.set('wkPlan', document.getElementById('wkPlan').value);
-      showToast('周报内容已保存');
-    }
-    function exportWeekly() {
-      const text = `【娜美周报 ${todayKey()}】\n一、本周重点工作\n${store.get('wkWork','')}\n\n二、数据亮点\n${store.get('wkData','')}\n\n三、问题与优化\n${store.get('wkIssue','')}\n\n四、下周计划\n${store.get('wkPlan','')}`;
-      copyText(text);
-    }
 
+    /* 通用列表 */
     function addCustom(inputId, storeKey, toastMsg) {
       const val = document.getElementById(inputId).value.trim();
       if (!val) return showToast('内容不能为空');
@@ -1012,6 +1126,119 @@
         <span class="record-del" onclick="delCustom('${storeKey}',${list.length-1-i})">删除</span></div>`).join('') : '<div class="empty-tip">暂无记录</div>';
     }
     function delCustom(storeKey, idx) { const list=store.get(storeKey,[]); list.splice(idx,1); store.set(storeKey,list); renderContent(); }
+
+    /* ============ 生活管理 ============ */
+    function toggleLifeCheck(time) {
+      const checks = store.get('lifeChecks', {});
+      const key = todayKey();
+      if (!checks[key]) checks[key] = [];
+      if (checks[key].includes(time)) checks[key] = checks[key].filter(t => t !== time);
+      else checks[key].push(time);
+      store.set('lifeChecks', checks);
+      showToast(checks[key].includes(time) ? '打卡成功' : '已取消打卡');
+      renderContent();
+    }
+    function addLifeTopic() {
+      const val = document.getElementById('lifeTopicInput').value.trim();
+      if (!val) return showToast('请输入选题内容');
+      const list = store.get('lifeTopics', []);
+      const todayList = list.filter(t => t.date === todayKey());
+      if (todayList.length >= 3) return showToast('今日选题最多 3 条');
+      list.push({ text: val, date: todayKey() });
+      store.set('lifeTopics', list);
+      showToast('选题已添加');
+      renderContent();
+    }
+    function delLifeTopic(idx) {
+      const list = store.get('lifeTopics', []);
+      list.splice(idx, 1);
+      store.set('lifeTopics', list);
+      renderContent();
+    }
+
+    /* ============ 身材管理 ============ */
+    function saveWorkout() {
+      const record = {
+        date: todayKey(),
+        arm: document.getElementById('woArm').value || 0,
+        back: document.getElementById('woBack').value || 0,
+        hipLeg: document.getElementById('woHipLeg').value || 0,
+        climb: document.getElementById('woClimb').value || 0,
+        other: document.getElementById('woOther').value.trim()
+      };
+      const list = store.get('workouts', []);
+      const idx = list.findIndex(w => w.date === todayKey());
+      if (idx >= 0) list[idx] = record; else list.push(record);
+      store.set('workouts', list);
+      showToast('运动打卡已保存');
+      renderContent();
+    }
+    function delWorkout(idx) { const list=store.get('workouts',[]); list.splice(idx,1); store.set('workouts',list); renderContent(); }
+    function saveMeal() {
+      const record = {
+        date: todayKey(),
+        breakfast: document.getElementById('mealBreakfast').value.trim(),
+        lunch: document.getElementById('mealLunch').value.trim(),
+        dinner: document.getElementById('mealDinner').value.trim(),
+        snack: document.getElementById('mealSnack').value.trim()
+      };
+      const list = store.get('meals', []);
+      const idx = list.findIndex(m => m.date === todayKey());
+      if (idx >= 0) list[idx] = record; else list.push(record);
+      store.set('meals', list);
+      showToast('餐食已记录');
+      renderContent();
+    }
+    function analyzeMeal() {
+      const meal = store.get('meals', []).find(m => m.date === todayKey());
+      if (!meal) return showToast('先保存今日餐食');
+      const text = (meal.breakfast + meal.lunch + meal.dinner + meal.snack).toLowerCase();
+      const protein = /蛋|鸡|鱼|虾|肉|奶|豆|蛋白|牛肉|鸡胸|希腊酸奶/.test(text);
+      const veg = /菜|瓜|菇|茄|豆|西兰花|菠菜|芹菜|黄瓜|番茄/.test(text);
+      const carb = /饭|面|薯|玉米|燕麦|全麦|杂粮|红薯/.test(text);
+      const snackHealthy = /坚果|酸奶|水果|蛋白粉/.test(text);
+      let analysis = '';
+      if (protein && veg && carb) analysis = '✅ 三餐搭配比较均衡，蛋白质、蔬菜、碳水都有。';
+      else {
+        analysis = '⚠️ 建议补充：';
+        if (!protein) analysis += '优质蛋白质（蛋/鸡胸/鱼虾/牛肉）；';
+        if (!veg) analysis += '蔬菜（水煮/清炒均可）；';
+        if (!carb) analysis += '适量碳水（杂粮饭/红薯/玉米）；';
+      }
+      if (snackHealthy) analysis += '\n✅ 加餐选择健康，有助于维持血糖稳定。';
+      analysis += '\n💡 每日目标：蛋白质 80-100g，蔬菜 300-500g，饮水 2L+。';
+      const el = document.getElementById('mealAnalysis');
+      el.innerHTML = `<div class="card section-intro" style="margin-top:0;"><p style="white-space:pre-wrap;line-height:1.7;">${analysis}</p></div>`;
+      el.style.display = 'block';
+    }
+
+    /* ============ 学习管理 ============ */
+    function toggleEnglishCheck(id) {
+      const checks = store.get('englishChecks', {});
+      const key = todayKey();
+      if (!checks[key]) checks[key] = [];
+      if (checks[key].includes(id)) checks[key] = checks[key].filter(x => x !== id);
+      else checks[key].push(id);
+      store.set('englishChecks', checks);
+      renderContent();
+    }
+
+    /* ============ 今日日记 ============ */
+    function saveDiary() {
+      const record = {
+        date: todayKey(),
+        weather: document.getElementById('diaryWeather').value,
+        mood: document.getElementById('diaryMood').value,
+        content: document.getElementById('diaryContent').value.trim()
+      };
+      if (!record.content) return showToast('日记内容不能为空');
+      const list = store.get('diaries', []);
+      const idx = list.findIndex(d => d.date === todayKey());
+      if (idx >= 0) list[idx] = record; else list.push(record);
+      store.set('diaries', list);
+      showToast('日记已保存');
+      renderContent();
+    }
 
     function saveThought() {
       const val = document.getElementById('thoughtInput').value.trim();
